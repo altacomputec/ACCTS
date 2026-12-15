@@ -1,0 +1,17 @@
+services:
+  stratum-cloud:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_PATH=/app/data/stratum.db
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - SESSION_SECRET=${SESSION_SECRET}
+    volumes:
+      - stratum_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  stratum_data:

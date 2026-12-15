@@ -1,0 +1,6 @@
+{
+  "name": "Stratum Cloud",
+  "description": "Intelligent AI Cloud Services & Token Commerce Platform for commercial management, demand forecasting, dynamic pricing, fraud intelligence, and GPU operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1039 @@
+# PROJECT: INTELLIGENT AI CLOUD SERVICES & TOKEN COMMERCE PLATFORM
+
+## 1. ROLE AND DEVELOPMENT MANDATE
+
+Act as a world-class enterprise software architect, AI/ML engineer, cloud infrastructure architect, SaaS product manager, financial systems engineer, cybersecurity specialist, and senior full-stack developer.
+
+Your assignment is to design, architect, develop, test, and deploy a production-ready, AI-powered Cloud Services and Token Sales Management Platform.
+
+The platform will serve a company that provides commercial access to multiple AI models, LLM APIs, GPU infrastructure, cloud computing resources, and enterprise AI services.
+
+This is not simply an API gateway, token counter, or billing dashboard. It must be a complete intelligent business operating platform that integrates commercial management, AI infrastructure operations, financial management, customer intelligence, predictive analytics, and automated decision-making.
+
+The system must be modular, scalable, secure, multi-tenant, API-first, and capable of supporting future expansion into additional AI models, cloud providers, GPU infrastructure, and enterprise services.
+
+**Primary business outcomes:**
+- Maximize revenue per customer and per AI model.
+- Optimize token and compute resource utilization.
+- Improve gross margins and operating profitability.
+- Predict future token and GPU demand.
+- Reduce customer churn.
+- Prevent fraud, abuse, and unauthorized API consumption.
+- Automate customer engagement and account management.
+- Enable management to make data-driven commercial and operational decisions.
+
+## 2. CORE BUSINESS MODEL
+
+The platform must support a business that purchases, provisions, or operates AI/cloud capacity and resells services to individual customers, SMEs, developers, enterprises, and institutional clients.
+
+### Revenue streams
+
+1. Pay-as-you-go AI token consumption.
+2. Monthly and annual subscription packages.
+3. Prepaid token bundles.
+4. Reserved or committed token capacity.
+5. GPU and compute-hour sales.
+6. Dedicated AI infrastructure packages.
+7. Enterprise AI API access.
+8. Private and dedicated model deployment.
+9. Premium support and managed AI services.
+10. Custom enterprise contracts.
+
+### Supported service categories
+
+- Large Language Model APIs.
+- Text generation and completion.
+- Embedding APIs.
+- Reranking services.
+- Image generation APIs.
+- Audio and speech APIs.
+- Multimodal AI services.
+- AI agents and agentic services.
+- GPU inference services.
+- Model training and fine-tuning.
+- Vector database and RAG infrastructure.
+- Enterprise AI infrastructure.
+
+The architecture must allow new products and providers to be introduced without redesigning the core application.
+
+## 3. SYSTEM MODULES
+
+Develop the following interconnected modules.
+
+### MODULE 1: EXECUTIVE BUSINESS INTELLIGENCE DASHBOARD
+
+Create an executive dashboard providing a real-time overview of the company's commercial and operational performance.
+
+Display:
+
+**Financial KPIs**
+- Total revenue.
+- Monthly recurring revenue (MRR).
+- Annual recurring revenue (ARR).
+- Gross profit and gross margin.
+- Cost of AI model consumption.
+- Cost of GPU and infrastructure utilization.
+- Revenue per customer.
+- Revenue per model.
+- Average revenue per token unit.
+- Outstanding customer balances.
+- Prepaid credits and deferred revenue.
+- Revenue leakage estimates.
+
+**Consumption KPIs**
+- Total input tokens.
+- Total output tokens.
+- Cached tokens.
+- Total API requests.
+- Active API keys.
+- Consumption by model.
+- Consumption by customer.
+- Consumption by subscription plan.
+- Average tokens per request.
+- Peak consumption periods.
+
+**Infrastructure KPIs**
+- GPU utilization.
+- GPU memory utilization.
+- Compute-hour consumption.
+- Available capacity.
+- Reserved capacity.
+- Inference latency.
+- API availability.
+- Failed requests.
+- Capacity saturation alerts.
+
+**Customer KPIs**
+- Total customers.
+- Active customers.
+- New customers.
+- Churned customers.
+- At-risk customers.
+- Customer lifetime value (CLV).
+- Customer acquisition cost (CAC).
+- Customer retention rate.
+- Upsell opportunities.
+
+Include interactive charts, comparison periods, filters, drill-down analytics, and downloadable reports.
+
+### MODULE 2: AI-DRIVEN DEMAND FORECASTING ENGINE
+
+Develop an intelligent forecasting engine that predicts future demand for AI tokens, models, APIs, and compute resources.
+
+#### A. Data inputs
+
+Collect and analyze:
+- Historical token consumption.
+- Input and output tokens.
+- API request volumes.
+- Customer consumption patterns.
+- Model-specific usage.
+- Customer subscription tiers.
+- Customer growth rates.
+- Time of day and day of week.
+- Monthly and annual seasonality.
+- Customer industry and segment.
+- Marketing campaigns.
+- New customer onboarding.
+- Model releases and model migrations.
+- Pricing changes.
+- GPU capacity and availability.
+- Historical outages and performance degradation.
+
+#### B. Forecasting dimensions
+
+Forecast demand by:
+- Customer.
+- Customer segment.
+- AI model.
+- Model provider.
+- Service category.
+- Subscription plan.
+- Geographic market.
+- Time interval.
+- Token type.
+- GPU and compute resource.
+
+#### C. Forecasting algorithms
+
+Implement a model-selection architecture supporting:
+- Prophet or equivalent statistical forecasting.
+- Gradient boosting models such as XGBoost or LightGBM.
+- Time-series models.
+- LSTM or transformer-based forecasting where justified.
+- Ensemble forecasting.
+
+Do not force complex deep learning models where simpler models perform better.
+
+#### D. Forecasting outputs
+
+Generate:
+- Next-day consumption forecast.
+- 7-day forecast.
+- 30-day forecast.
+- 90-day forecast.
+- 12-month strategic forecast.
+- Expected peak demand.
+- Expected GPU requirements.
+- Expected model-specific capacity requirements.
+- Expected customer consumption.
+- Revenue forecast.
+- Cost forecast.
+- Gross margin forecast.
+- Forecast confidence intervals.
+
+Every prediction must include:
+- Predicted value.
+- Confidence interval.
+- Forecast date.
+- Model version.
+- Data freshness.
+- Key influencing variables.
+
+#### E. Intelligent capacity recommendations
+
+The AI engine should recommend:
+- When to purchase additional model capacity.
+- When to reserve additional GPU capacity.
+- Which models require additional capacity.
+- Which models have excess capacity.
+- Whether to migrate workloads between compatible providers.
+- When to negotiate better wholesale rates.
+- When to introduce customer consumption limits.
+- When to offer reserved-capacity contracts.
+
+Provide explanations for every recommendation.
+
+### MODULE 3: AI-POWERED DYNAMIC PRICING ENGINE
+
+Build an intelligent pricing management system that recommends and manages optimal commercial pricing.
+
+#### A. Pricing dimensions
+
+Support pricing by:
+- Model provider.
+- Model name and version.
+- Input tokens.
+- Output tokens.
+- Cached input tokens.
+- Image generation.
+- Audio processing.
+- Embedding operations.
+- Reranking operations.
+- GPU-hour.
+- Compute-hour.
+- Storage.
+- Bandwidth.
+- Dedicated infrastructure.
+- Enterprise agreements.
+
+Pricing must be configurable by currency, billing period, customer category, and contract.
+
+#### B. Pricing strategies
+
+Implement:
+
+1. Standard pay-as-you-go pricing.
+2. Volume-based discounts.
+3. Prepaid token bundles.
+4. Monthly subscription pricing.
+5. Annual subscription pricing.
+6. Reserved-capacity discounts.
+7. Enterprise negotiated pricing.
+8. Promotional pricing.
+9. Tier-based pricing.
+10. Dynamic demand-based pricing recommendations.
+
+#### C. AI pricing intelligence
+
+The AI pricing engine must analyze:
+- Wholesale provider costs.
+- Historical consumption.
+- Customer demand elasticity.
+- Competitor pricing (where reliable data is available).
+- Model popularity.
+- Infrastructure availability.
+- GPU capacity.
+- Customer lifetime value.
+- Customer profitability.
+- Contract commitments.
+- Expected demand spikes.
+- Target gross margins.
+
+Generate recommended prices and pricing tiers.
+
+For every recommendation, display:
+- Current price.
+- Recommended price.
+- Estimated revenue impact.
+- Estimated margin impact.
+- Expected customer response.
+- Pricing rationale.
+- Risk assessment.
+
+#### D. Pricing governance
+
+Never allow an AI model to independently change published customer prices without authorization.
+
+Implement:
+- Draft pricing recommendations.
+- Approval workflows.
+- Effective dates.
+- Version control.
+- Pricing audit trails.
+- Minimum margin thresholds.
+- Customer-specific contractual protections.
+- Emergency pricing rollback.
+
+### MODULE 4: CUSTOMER INTELLIGENCE AND 360-DEGREE CUSTOMER MANAGEMENT
+
+Develop a comprehensive Customer Intelligence Center.
+
+Each customer must have a unified profile containing:
+
+**Customer information**
+- Customer ID.
+- Organization name.
+- Customer category.
+- Industry.
+- Country.
+- Contact persons.
+- Account manager.
+- Registration date.
+- Customer status.
+- Contract details.
+
+**Commercial information**
+- Subscription plan.
+- Purchased token bundles.
+- Total spending.
+- Monthly spending.
+- Outstanding invoices.
+- Available credits.
+- Contract value.
+- Revenue contribution.
+- Gross margin contribution.
+
+**Consumption information**
+- Tokens consumed.
+- API calls.
+- Models accessed.
+- Peak usage.
+- Average usage.
+- Consumption growth.
+- Failed requests.
+- API key activity.
+
+**Customer engagement**
+- Support tickets.
+- Previous complaints.
+- Communication history.
+- Satisfaction indicators.
+- Product adoption.
+- Feature utilization.
+
+Create a customer health score using consumption, payment behavior, product adoption, support interactions, and engagement.
+
+### MODULE 5: AI-POWERED CHURN PREDICTION ENGINE
+
+Develop an ML-powered churn prediction system.
+
+#### A. Risk indicators
+
+Analyze:
+- Declining token consumption.
+- Reduced API activity.
+- Inactive API keys.
+- Failed payments.
+- Subscription cancellations.
+- Increased support complaints.
+- Reduced model usage.
+- Competitor migration signals where legitimately available.
+- Contract renewal proximity.
+- Reduced product adoption.
+
+#### B. Churn predictions
+
+Classify customers into:
+- Healthy.
+- Low risk.
+- Medium risk.
+- High risk.
+- Critical risk.
+
+Generate:
+- Churn probability.
+- Risk factors.
+- Predicted churn window.
+- Estimated revenue at risk.
+- Recommended retention intervention.
+
+#### C. Automated retention agent
+
+Create an AI account management agent capable of:
+
+- Identifying customers at risk.
+- Explaining why they are at risk.
+- Recommending personalized retention offers.
+- Drafting account manager emails.
+- Suggesting product bundles.
+- Recommending model migration.
+- Preparing customer review summaries.
+- Creating follow-up tasks.
+
+The agent must not send external communications or offer discounts without appropriate approval.
+
+### MODULE 6: FRAUD, ABUSE AND REVENUE LEAKAGE DETECTION
+
+Develop a real-time AI-powered fraud and abuse prevention system.
+
+#### A. Detection scenarios
+
+Detect:
+- Stolen API keys.
+- API key sharing.
+- Unauthorized key resale.
+- Unusual geographic access patterns.
+- Unusual request spikes.
+- Abnormally high token consumption.
+- Suspicious IP addresses.
+- Automated scraping.
+- Credential stuffing.
+- Excessive failed authentication.
+- Unusual model switching.
+- Account takeover indicators.
+- Unusual billing behavior.
+- Consumption exceeding contractual limits.
+- Suspicious reseller activity.
+
+#### B. Risk intelligence
+
+Use:
+- Statistical anomaly detection.
+- Isolation Forest.
+- Clustering.
+- Time-series anomaly detection.
+- Rule-based detection.
+- Behavioral baselines.
+- LLM-assisted incident explanation.
+
+#### C. Risk scoring
+
+Assign each incident:
+- Risk score from 0–100.
+- Severity.
+- Confidence.
+- Customer.
+- API key.
+- Model.
+- IP address.
+- Timestamp.
+- Estimated financial exposure.
+- Recommended action.
+
+#### D. Automated response
+
+Support configurable responses:
+- Log and monitor.
+- Notify administrator.
+- Notify account manager.
+- Request customer verification.
+- Temporarily throttle an API key.
+- Temporarily suspend a key.
+- Revoke a compromised key.
+- Escalate to security team.
+
+Require policy-based authorization for disruptive actions. Preserve an emergency rollback and complete audit history.
+
+### MODULE 7: API TOKEN AND KEY MANAGEMENT
+
+Develop a complete API management interface.
+
+Features:
+- Generate API keys.
+- Revoke API keys.
+- Rotate API keys.
+- Assign keys to customers.
+- Set token quotas.
+- Set request limits.
+- Configure rate limits.
+- Configure model permissions.
+- Configure IP restrictions.
+- Set expiration dates.
+- Monitor real-time consumption.
+- Monitor per-key profitability.
+- Configure spending limits.
+- Configure usage alerts.
+
+Use secure key storage. Display secrets only at creation or rotation and never store plaintext secrets in application logs.
+
+Support key-level and customer-level consumption reports.
+
+### MODULE 8: CUSTOMER BILLING AND REVENUE MANAGEMENT
+
+Develop a commercial-grade billing engine.
+
+#### Billing models
+
+- Pay-as-you-go.
+- Prepaid credits.
+- Monthly subscription.
+- Annual subscription.
+- Enterprise committed usage.
+- Hybrid subscription and consumption.
+- GPU-hour billing.
+- Custom contract billing.
+
+#### Billing functionality
+
+- Usage aggregation.
+- Token calculation.
+- Pricing application.
+- Customer invoice generation.
+- Tax configuration.
+- Discounts.
+- Credits.
+- Refunds.
+- Payment tracking.
+- Outstanding balances.
+- Billing adjustments.
+- Reconciliation.
+- Revenue reports.
+
+Support multiple currencies and configurable tax rules.
+
+Ensure that all financial calculations are deterministic and auditable, not generated by an LLM.
+
+Implement idempotent usage ingestion and billing operations to prevent duplicate charges.
+
+### MODULE 9: AI CUSTOMER SUPPORT AND RAG KNOWLEDGE ASSISTANT
+
+Build an intelligent customer-facing support assistant.
+
+The assistant should answer questions concerning:
+- Token consumption.
+- Billing.
+- Available credits.
+- Subscription packages.
+- Model availability.
+- API documentation.
+- API key configuration.
+- Rate limits.
+- Usage quotas.
+- Invoice explanations.
+- Technical troubleshooting.
+- Account management.
+
+#### RAG architecture
+
+Build a retrieval-augmented generation system using:
+- Company documentation.
+- API documentation.
+- Product catalogs.
+- Pricing policies.
+- Customer-specific billing information.
+- FAQs.
+- Support knowledge base.
+- Service-level agreements.
+
+Use tenant-level access controls to ensure that customers can retrieve only their own information.
+
+Every response involving account-specific information must use authorized backend data retrieval, not assumptions made by the LLM.
+
+Include:
+- Source references.
+- Confidence indicators.
+- Escalation to human support.
+- Conversation history.
+- Ticket creation.
+- Feedback collection.
+
+### MODULE 10: AI COMMERCIAL OPERATIONS AGENT
+
+Create a central AI business operations agent accessible to authorized management and staff.
+
+The agent should answer questions such as:
+
+- Which customers generate the highest gross margin?
+- Which AI models are most profitable?
+- What is our projected token demand next month?
+- Which customers are likely to churn?
+- Are we experiencing unusual API consumption?
+- Which customers should receive reserved-capacity offers?
+- Which subscription plans are underperforming?
+- Where are we losing revenue?
+- Which customers should receive an upsell proposal?
+- Should we increase or reduce the price of a particular model?
+- How much additional GPU capacity should we procure?
+
+The agent must use authorized, current platform data through controlled tools.
+
+It must distinguish between:
+- Actual historical results.
+- Current operational metrics.
+- Forecasts.
+- AI recommendations.
+- Hypothetical scenarios.
+
+Never fabricate financial or operational metrics.
+
+### MODULE 11: CLOUD AND GPU CAPACITY MANAGEMENT
+
+Create a dedicated infrastructure management module.
+
+Track:
+- Cloud provider.
+- Infrastructure account.
+- GPU type.
+- GPU quantity.
+- GPU availability.
+- GPU utilization.
+- Memory utilization.
+- CPU utilization.
+- RAM utilization.
+- Storage utilization.
+- Network bandwidth.
+- Compute hours.
+- Inference throughput.
+- Model deployment.
+- Capacity commitments.
+- Infrastructure costs.
+
+Support multiple infrastructure environments:
+- Public cloud.
+- Private cloud.
+- On-premises infrastructure.
+- Hybrid cloud.
+- Dedicated GPU servers.
+
+Provide:
+- Capacity forecasting.
+- Resource allocation.
+- Capacity alerts.
+- Cost optimization.
+- Workload distribution.
+- Infrastructure utilization reports.
+
+Integrations must be modular and provider-specific.
+
+### MODULE 12: CUSTOMER PORTAL
+
+Develop a separate customer-facing portal.
+
+Customers should be able to:
+
+1. Register and manage their accounts.
+2. View available AI models.
+3. Compare model pricing.
+4. Subscribe to packages.
+5. Purchase token credits.
+6. Generate API keys.
+7. Monitor token usage.
+8. View invoices.
+9. Manage payment methods.
+10. Configure usage limits.
+11. Access API documentation.
+12. Use a testing playground.
+13. Submit support tickets.
+14. Interact with the AI support assistant.
+15. View consumption forecasts.
+16. Upgrade or downgrade subscriptions.
+
+Customers must only access their own organization and authorized resources.
+
+### MODULE 13: ADMINISTRATION AND GOVERNANCE
+
+Create an enterprise administration center.
+
+Include:
+- User management.
+- Role-based access control.
+- Permission management.
+- Customer management.
+- Model management.
+- Provider management.
+- Product catalog.
+- Pricing administration.
+- Subscription management.
+- Billing configuration.
+- API gateway configuration.
+- AI model configuration.
+- Risk policies.
+- Approval workflows.
+- System audit logs.
+- Notifications.
+- Integration management.
+
+Implement roles including:
+- Super Administrator.
+- Chief Executive Officer.
+- Chief Financial Officer.
+- Commercial Manager.
+- AI Operations Manager.
+- Infrastructure Administrator.
+- Security Administrator.
+- Account Manager.
+- Finance Officer.
+- Customer Support Officer.
+- Read-only Auditor.
+- Customer Administrator.
+- Customer Developer.
+
+## 4. AI/ML ARCHITECTURE
+
+Build a modular AI architecture.
+
+Separate predictive ML models from LLM-based reasoning agents.
+
+**Predictive ML layer:**
+- Demand forecasting.
+- Churn prediction.
+- Anomaly detection.
+- Customer segmentation.
+- Revenue prediction.
+- Pricing optimization.
+
+**LLM agent layer:**
+- Business intelligence assistant.
+- Customer support assistant.
+- Account management agent.
+- Fraud investigation assistant.
+- Commercial recommendation agent.
+
+**RAG layer:**
+- Documentation retrieval.
+- Billing knowledge.
+- Product knowledge.
+- Customer-specific knowledge.
+
+Use Claude by Anthropic as the primary LLM provider for agentic reasoning, explanation, support, and business intelligence.
+
+Build a model-provider abstraction layer to allow additional providers and models to be introduced later without changing the core application.
+
+Do not use LLMs for deterministic financial calculations, authentication, or authoritative security decisions.
+
+## 5. TECHNICAL ARCHITECTURE
+
+Build the application using a modular, maintainable architecture.
+
+Recommended stack:
+
+**Frontend**
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Component-based design.
+- Recharts or equivalent charting library.
+
+**Backend**
+- Python.
+- FastAPI.
+- REST APIs.
+- WebSocket support for real-time monitoring.
+- Background workers.
+
+**Database**
+- PostgreSQL for transactional and relational data.
+- Redis for caching, rate limiting, and queues.
+- pgvector or a dedicated vector database for RAG.
+- Object storage for documents and reports.
+
+**Data and analytics**
+- Python.
+- Pandas.
+- Scikit-learn.
+- XGBoost or LightGBM.
+- Prophet or equivalent forecasting library.
+- MLflow for model lifecycle management.
+
+**Infrastructure**
+- Docker.
+- Kubernetes where appropriate.
+- Nginx or API gateway.
+- Prometheus.
+- Grafana.
+- Centralized logging.
+- CI/CD pipelines.
+
+**Security**
+- OAuth 2.0 / OpenID Connect.
+- Multi-factor authentication.
+- RBAC.
+- Encryption in transit and at rest.
+- Secrets management.
+- Audit logging.
+- API rate limiting.
+- Tenant isolation.
+
+The architecture should be deployment-ready for cloud, private cloud, and on-premises environments.
+
+## 6. DATA MODEL
+
+Create a properly normalized database schema with appropriate indexes, foreign keys, constraints, and migration scripts.
+
+Core entities:
+
+- Organizations.
+- Customers.
+- Users.
+- Roles.
+- Permissions.
+- AI providers.
+- AI models.
+- Model versions.
+- Products.
+- Pricing plans.
+- Pricing versions.
+- Subscriptions.
+- Contracts.
+- API keys.
+- API usage events.
+- Token consumption records.
+- GPU resources.
+- Compute consumption records.
+- Customer wallets.
+- Credit transactions.
+- Invoices.
+- Invoice items.
+- Payments.
+- Discounts.
+- Forecasts.
+- Customer health scores.
+- Churn predictions.
+- Fraud alerts.
+- Security incidents.
+- Support tickets.
+- Knowledge documents.
+- RAG embeddings.
+- AI agent sessions.
+- Recommendations.
+- Approval workflows.
+- Notifications.
+- Audit events.
+
+Include tenant identifiers and appropriate ownership relationships throughout the schema.
+
+## 7. UI/UX REQUIREMENTS
+
+Create a premium enterprise SaaS interface.
+
+Design direction:
+- Modern AI infrastructure and financial technology aesthetic.
+- Clean white/light interface with dark navy accents.
+- Professional typography.
+- Consistent spacing.
+- High-quality data visualizations.
+- Intuitive navigation.
+- Responsive desktop, tablet, and mobile layouts.
+
+Main navigation:
+
+1. Executive Dashboard.
+2. Customers.
+3. AI Models & Providers.
+4. Products & Pricing.
+5. Token & API Management.
+6. Subscriptions.
+7. Billing & Finance.
+8. Demand Forecasting.
+9. Dynamic Pricing.
+10. Customer Intelligence.
+11. Fraud & Risk.
+12. GPU & Cloud Infrastructure.
+13. AI Business Assistant.
+14. Support Center.
+15. Reports.
+16. Administration.
+
+Each module must have a dedicated dashboard, detailed views, search, filters, and export capabilities.
+
+Avoid decorative dashboards with meaningless numbers. All metrics must originate from actual application data or clearly labeled demo data.
+
+## 8. NOTIFICATIONS AND AUTOMATION
+
+Implement configurable alerts for:
+
+- Unusual consumption.
+- Low customer credit balance.
+- Approaching token quota.
+- API key anomalies.
+- Suspected account compromise.
+- High churn probability.
+- GPU capacity shortage.
+- Forecast demand spikes.
+- Margin deterioration.
+- Payment failures.
+- Subscription expiration.
+- Model availability changes.
+
+Support in-app notifications, email integration, and webhook notifications.
+
+Provide configurable automation rules with approval requirements for sensitive actions.
+
+## 9. REPORTING AND ANALYTICS
+
+Generate reports covering:
+
+- Daily token consumption.
+- Monthly token consumption.
+- Customer profitability.
+- Model profitability.
+- Provider cost analysis.
+- Subscription performance.
+- Revenue forecasts.
+- Demand forecasts.
+- Customer churn.
+- Fraud and abuse.
+- GPU utilization.
+- Capacity planning.
+- Financial reconciliation.
+- Revenue leakage.
+- Customer lifetime value.
+
+Allow filtering, scheduling, exporting to PDF and Excel, and controlled report sharing.
+
+## 10. NON-FUNCTIONAL REQUIREMENTS
+
+The system must support:
+
+- Multi-tenancy.
+- High availability.
+- Horizontal scalability.
+- Secure API communication.
+- Real-time or near-real-time usage ingestion.
+- Idempotent billing.
+- Disaster recovery.
+- Backup and restoration.
+- Observability.
+- Versioned APIs.
+- Data retention policies.
+- Configurable privacy controls.
+- Auditability.
+- Graceful failure handling.
+- Automated testing.
+
+Design measurable service-level objectives based on deployment scale and commercial requirements.
+
+## 11. IMPLEMENTATION PHASES
+
+Develop in the following phases.
+
+**Phase 1: Core Commercial Platform**
+- Authentication.
+- User and customer management.
+- AI provider and model catalog.
+- Product catalog.
+- Pricing management.
+- API key management.
+- Token usage tracking.
+- Billing and subscription management.
+- Customer portal.
+
+**Phase 2: AI Business Intelligence**
+- Executive dashboard.
+- Customer intelligence.
+- Consumption analytics.
+- Demand forecasting.
+- Revenue forecasting.
+- GPU capacity forecasting.
+
+**Phase 3: AI Optimization**
+- Dynamic pricing recommendations.
+- Churn prediction.
+- Customer segmentation.
+- Upselling intelligence.
+- Profitability optimization.
+
+**Phase 4: Security Intelligence**
+- Fraud detection.
+- API abuse monitoring.
+- Risk scoring.
+- Automated throttling.
+- Incident management.
+
+**Phase 5: Agentic Operations**
+- Claude-powered business assistant.
+- RAG support assistant.
+- Customer retention agent.
+- Fraud investigation agent.
+- Commercial operations agent.
+
+**Phase 6: Enterprise Readiness**
+- Advanced security.
+- High availability.
+- Disaster recovery.
+- Performance testing.
+- Integration testing.
+- Production deployment.
+- Operational documentation.
+
+## 12. TESTING AND ACCEPTANCE CRITERIA
+
+The application is not complete merely because the screens render.
+
+Test every critical workflow end to end.
+
+Acceptance criteria:
+
+1. An administrator can onboard a customer.
+2. The administrator can configure AI models and their wholesale costs.
+3. The administrator can publish customer pricing.
+4. A customer can subscribe to a plan.
+5. A customer can generate an API key.
+6. API usage is recorded accurately.
+7. Token consumption is attributed to the correct customer and model.
+8. Billing calculations match the configured pricing rules.
+9. Customer balances update correctly.
+10. The system forecasts future consumption using historical data.
+11. The pricing engine generates explainable recommendations.
+12. Churn prediction identifies at-risk customers.
+13. Fraud detection flags simulated suspicious API behavior.
+14. Authorized users can review and approve risk actions.
+15. The AI assistant answers questions using authorized business data.
+16. Customers cannot access another tenant's data.
+17. Audit logs record all sensitive administrative actions.
+18. Reports can be exported.
+19. Automated tests validate critical financial and security operations.
+20. The system can recover from simulated service interruptions.
+
+## 13. DEVELOPMENT EXECUTION INSTRUCTIONS
+
+Before coding:
+
+1. Analyze the complete business requirements.
+2. Prepare a system architecture document.
+3. Define the application modules.
+4. Design the database schema.
+5. Define all API endpoints.
+6. Design user journeys and wireframes.
+7. Identify external integrations.
+8. Define security and governance controls.
+9. Prepare a phased development plan.
+
+Then begin implementation.
+
+Do not generate a superficial prototype or static UI.
+
+Build working backend services, database integrations, frontend interfaces, APIs, AI/ML pipelines, and realistic end-to-end workflows.
+
+Use synthetic demo data only where actual integrations are not yet configured. Clearly label it.
+
+Every module must be connected to the shared data architecture.
+
+Deliver:
+- Complete source code.
+- Database migrations.
+- API documentation.
+- Environment configuration template.
+- Docker configuration.
+- Automated tests.
+- Deployment documentation.
+- User administration guide.
+- Technical architecture documentation.
+- AI/ML model documentation.
+- Security and operations guide.
+
+**FINAL DEVELOPMENT OBJECTIVE**
+
+Deliver a production-oriented Intelligent AI Cloud Services and Token Commerce Platform that enables the company to operate, commercialize, monitor, optimize, and scale its AI cloud business through a unified application, with AI functioning as an integrated commercial intelligence and operational optimization layer.
