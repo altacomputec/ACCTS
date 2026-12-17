@@ -412,6 +412,30 @@ Used for numerical predictions and classification:
 - Capacity optimization.
 - Pricing optimization.
 
+###Security and Data Engine: The protection department
+
+Important controls include:
+- User authentication.
+- Multi-factor authentication.
+- Role-based access control.
+- API key protection.
+- Encryption.
+- Customer data isolation.
+- Audit logs.
+- Backup and recovery.
+- Suspicious activity detection.
+### a RAG Knowledge Base
+A RAG Knowledge Base is a collection of information that an AI system can search and use when answering questions.
+
+Think of it as a digital library for your AI assistant.
+
+It can contain
+- Technical manuals.
+- Product documentation.
+- Database records.
+- Customer information.
+- API documentation.
+- Frequently asked questions.
 ### Generative AI and agents
 
 Claude is the primary reasoning and language model provider.
