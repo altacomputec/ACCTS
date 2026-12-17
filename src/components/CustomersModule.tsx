@@ -99,7 +99,7 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({
                 key={seg}
                 onClick={() => setCategory(seg)}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  category === seg ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#14422B]'
+                  category === seg ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#005291]'
                 }`}
               >
                 {seg === 'all' ? 'All Segments' : seg}
@@ -171,7 +171,7 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({
                       <span
                         className={
                           c.health_score >= 75
-                            ? 'text-emerald-700 font-semibold'
+                            ? 'text-blue-700 font-semibold'
                             : c.health_score >= 55
                               ? 'text-amber-700 font-semibold'
                               : 'text-red-700 font-semibold'
@@ -281,7 +281,7 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({
                       <td className="py-2 px-3 font-medium text-slate-900">{m.model_name}</td>
                       <td className="py-2 px-3 text-right font-mono tabular-nums">{formatTokens(m.tokens)}</td>
                       <td className="py-2 px-3 text-right font-mono tabular-nums">{formatCurrency(m.revenue_usd)}</td>
-                      <td className="py-2 px-3 text-right font-mono tabular-nums text-emerald-700">
+                      <td className="py-2 px-3 text-right font-mono tabular-nums text-blue-700">
                         {formatCurrency(m.margin_usd)}
                       </td>
                     </tr>
@@ -312,7 +312,7 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({
                     <div className="font-mono tabular-nums">
                       <span className="text-slate-900 font-medium">{formatCurrency(inv.total_usd)}</span>
                       <span className="text-slate-400 mx-1.5">·</span>
-                      <span className={inv.status === 'paid' ? 'text-emerald-700' : 'text-red-700 font-semibold'}>
+                      <span className={inv.status === 'paid' ? 'text-blue-700' : 'text-red-700 font-semibold'}>
                         {inv.status}
                       </span>
                     </div>
@@ -332,7 +332,7 @@ export const CustomersModule: React.FC<CustomersModuleProps> = ({
 
       {/* Onboard Customer Modal */}
       {showCreate && (
-        <div className="fixed inset-0 bg-[#14422B]/50 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#0B2545]/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-[#DCE5EF] rounded-xl max-w-lg w-full p-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#DCE5EF]">
               <h3 className="text-base font-semibold text-slate-900">Onboard Commercial Customer</h3>

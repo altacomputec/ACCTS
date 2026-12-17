@@ -166,7 +166,7 @@ export const ChurnFraudInfraModule: React.FC<ChurnFraudInfraModuleProps> = ({ mo
                           ? 'text-red-700'
                           : item.riskLevel === 'Medium risk'
                             ? 'text-amber-700'
-                            : 'text-emerald-700'
+                            : 'text-blue-700'
                       }`}
                     >
                       {item.riskLevel} ({Math.round(item.churnProbability * 100)}%)
@@ -211,7 +211,7 @@ export const ChurnFraudInfraModule: React.FC<ChurnFraudInfraModuleProps> = ({ mo
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleApproveRetention(item.customerId, 'approve')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#3F8E5B] text-white rounded font-medium hover:bg-[#2D7046]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#0068B7] text-white rounded font-medium hover:bg-[#005291]"
                         >
                           <Check className="w-3 h-3" />
                           Approve &amp; Queue Send
@@ -406,7 +406,7 @@ export const ChurnFraudInfraModule: React.FC<ChurnFraudInfraModuleProps> = ({ mo
                     ? 'text-red-700'
                     : g.status === 'high_load'
                       ? 'text-amber-700'
-                      : 'text-emerald-700'
+                      : 'text-blue-700'
                 }`}
               >
                 {g.status.replace(/_/g, ' ')}
@@ -444,7 +444,7 @@ export const ChurnFraudInfraModule: React.FC<ChurnFraudInfraModuleProps> = ({ mo
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
               <span className="text-slate-500">
                 Cost <strong className="font-mono text-slate-900">${g.hourly_cost_usd.toFixed(2)}/hr</strong> · Retail{' '}
-                <strong className="font-mono text-emerald-700">${g.hourly_retail_usd.toFixed(2)}/hr</strong>
+                <strong className="font-mono text-blue-700">${g.hourly_retail_usd.toFixed(2)}/hr</strong>
               </span>
               <span className="font-mono tabular-nums text-slate-700">
                 {g.compute_hours_30d.toLocaleString()} hrs (30d)
@@ -455,7 +455,7 @@ export const ChurnFraudInfraModule: React.FC<ChurnFraudInfraModuleProps> = ({ mo
       </div>
 
       {showAddCluster && (
-        <div className="fixed inset-0 bg-[#14422B]/50 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#0B2545]/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-[#DCE5EF] rounded-xl max-w-md w-full p-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#DCE5EF]">
               <h3 className="text-base font-semibold text-slate-900">Provision GPU Capacity Pool</h3>

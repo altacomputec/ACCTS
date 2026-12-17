@@ -246,7 +246,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                 key={t}
                 onClick={() => setTab(t)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md capitalize transition-colors ${
-                  tab === t ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#14422B]'
+                  tab === t ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#005291]'
                 }`}
               >
                 {t}
@@ -296,7 +296,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                   <YAxis tick={{ fontSize: 11, fill: '#64748b' }} tickFormatter={(v) => formatTokens(v)} />
                   <Tooltip formatter={(v: any) => [formatTokens(Number(v)), '']} />
                   <Area type="monotone" dataKey="input_tokens" name="Input Tokens" stroke="#0068B7" fill="#93C5FD" fillOpacity={0.35} />
-                  <Area type="monotone" dataKey="output_tokens" name="Output Tokens" stroke="#3F8E5B" fill="#A7F3D0" fillOpacity={0.4} />
+                  <Area type="monotone" dataKey="output_tokens" name="Output Tokens" stroke="#0284C7" fill="#BAE6FD" fillOpacity={0.4} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -359,7 +359,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
       {tab === 'keys' && (
         <div className="space-y-4">
           {revealedKey && (
-            <div className="bg-[#14422B] text-white rounded-xl p-4 flex items-center justify-between text-xs">
+            <div className="bg-[#0B2545] text-white rounded-xl p-4 flex items-center justify-between text-xs">
               <div>
                 <p className="text-amber-300 font-semibold">New API Key (Shown Once)</p>
                 <p className="font-mono mt-1">{revealedKey}</p>
@@ -406,7 +406,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                     <td className="py-2.5 font-medium text-slate-900">{k.name}</td>
                     <td className="py-2.5 font-mono text-slate-600">{k.key_prefix}</td>
                     <td className="py-2.5 font-mono tabular-nums">{k.rpm_limit} RPM</td>
-                    <td className="py-2.5 text-emerald-700 font-medium">{k.status}</td>
+                    <td className="py-2.5 text-blue-700 font-medium">{k.status}</td>
                   </tr>
                 ))}
               </tbody>
@@ -424,7 +424,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                 Protected by API Key verification, threat screening, tenant isolation, token metering, failover control, and public RAG grounding
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 border border-blue-200 text-blue-800 rounded text-[11px] font-medium">
               <ShieldCheck className="w-3.5 h-3.5" />
               Security Layer Enforced
             </span>
@@ -503,7 +503,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
               </div>
               {pgOutput.securityContext && (
                 <div className="flex flex-wrap gap-2 text-[11px]">
-                  <span className="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded">
+                  <span className="px-2 py-0.5 bg-blue-50 border border-blue-200 text-blue-800 rounded">
                     Key Mode: {pgOutput.securityContext.apiKeyMode}
                   </span>
                   <span className="px-2 py-0.5 bg-slate-100 border border-slate-200 text-slate-700 rounded">
@@ -667,7 +667,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
       {tab === 'security' && (
         <div className="space-y-5">
           {secNotice && (
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800">
+            <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-xs text-blue-800">
               {secNotice}
             </div>
           )}
@@ -717,7 +717,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                       placeholder="Enter 6-digit TOTP code"
                       className="flex-1 px-3 py-2 border border-[#DCE5EF] rounded-lg font-mono"
                     />
-                    <button type="submit" className="px-4 py-2 bg-[#14422B] text-white rounded-lg font-medium">
+                    <button type="submit" className="px-4 py-2 bg-[#0068B7] text-white rounded-lg font-medium hover:bg-[#005291]">
                       Activate
                     </button>
                   </div>
@@ -752,7 +752,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                 <div
                   className={`p-3 rounded-lg text-xs border ${
                     verifyKeyRes.verified
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                      ? 'bg-blue-50 border-blue-200 text-blue-800'
                       : 'bg-red-50 border-red-200 text-red-700'
                   }`}
                 >
@@ -797,7 +797,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                       <td className="py-2 px-4 text-right font-mono tabular-nums">
                         {row.input_tokens} / {row.output_tokens}
                       </td>
-                      <td className="py-2 px-4 text-emerald-700 font-medium">{row.status}</td>
+                      <td className="py-2 px-4 text-blue-700 font-medium">{row.status}</td>
                     </tr>
                   ))}
                   {(!secData?.recentMetering || secData.recentMetering.length === 0) && (

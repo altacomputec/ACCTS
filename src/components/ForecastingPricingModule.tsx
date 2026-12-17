@@ -100,7 +100,7 @@ export const ForecastingPricingModule: React.FC<ForecastingPricingModuleProps> =
                   key={h}
                   onClick={() => setHorizon(h)}
                   className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                    horizon === h ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#14422B]'
+                    horizon === h ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#005291]'
                   }`}
                 >
                   {h.toUpperCase()}
@@ -166,7 +166,7 @@ export const ForecastingPricingModule: React.FC<ForecastingPricingModuleProps> =
             <p className="mt-1.5 text-xl font-semibold tabular-nums text-slate-900">
               {formatCurrency(forecast.summary.projectedRevenueUsd)}
             </p>
-            <p className="mt-1 text-xs text-emerald-700 tabular-nums">
+            <p className="mt-1 text-xs text-blue-700 tabular-nums">
               {forecast.summary.projectedGrossMarginPct}% Forecast Margin
             </p>
           </div>
@@ -205,7 +205,7 @@ export const ForecastingPricingModule: React.FC<ForecastingPricingModuleProps> =
                   <Area type="monotone" dataKey="upperBound" name="Upper 95%" stroke="none" fill="#BFDBFE" fillOpacity={0.35} />
                   <Area type="monotone" dataKey="lowerBound" name="Lower 95%" stroke="none" fill="#ffffff" fillOpacity={1} />
                   <Line type="monotone" dataKey="predictedTokens" name="Predicted Tokens" stroke="#0068B7" strokeWidth={2.2} dot={false} />
-                  <Line type="monotone" dataKey="actualTokens" name="Actual Historical" stroke="#3F8E5B" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="actualTokens" name="Actual Historical" stroke="#0284C7" strokeWidth={2} dot={false} />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
@@ -222,7 +222,7 @@ export const ForecastingPricingModule: React.FC<ForecastingPricingModuleProps> =
                   <span className="text-slate-700">{v.factor}</span>
                   <span
                     className={`font-mono tabular-nums font-semibold whitespace-nowrap ${
-                      v.direction === 'up' ? 'text-emerald-700' : 'text-amber-700'
+                      v.direction === 'up' ? 'text-blue-700' : 'text-amber-700'
                     }`}
                   >
                     {v.impactPct >= 0 ? '+' : ''}
@@ -248,7 +248,7 @@ export const ForecastingPricingModule: React.FC<ForecastingPricingModuleProps> =
                     <span className="mx-1.5">·</span>
                     Target: {rec.targetResource}
                     <span className="mx-1.5">·</span>
-                    Estimated Impact: <span className="font-mono font-semibold text-emerald-700">{formatCurrency(rec.estimatedImpactUsd)}</span>
+                    Estimated Impact: <span className="font-mono font-semibold text-blue-700">{formatCurrency(rec.estimatedImpactUsd)}</span>
                   </p>
                   <h4 className="mt-1 text-sm font-semibold text-slate-900">{rec.actionType}</h4>
                   <p className="mt-1 text-xs text-slate-600 leading-relaxed">{rec.explanation}</p>
@@ -391,7 +391,7 @@ export const ForecastingPricingModule: React.FC<ForecastingPricingModuleProps> =
                 </div>
                 <div>
                   <span className="text-slate-500 block">Est. Monthly Impact</span>
-                  <span className="font-mono tabular-nums font-semibold text-emerald-700">
+                  <span className="font-mono tabular-nums font-semibold text-blue-700">
                     {rec.est_revenue_impact_usd >= 0 ? '+' : ''}
                     {formatCurrency(rec.est_revenue_impact_usd)} ({rec.est_margin_impact_pct >= 0 ? '+' : ''}
                     {rec.est_margin_impact_pct}% margin)

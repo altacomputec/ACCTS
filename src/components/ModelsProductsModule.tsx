@@ -72,7 +72,7 @@ export const ModelsProductsModule: React.FC<ModelsProductsModuleProps> = ({ mode
             <div key={p.id} className="bg-white border border-[#DCE5EF] rounded-xl p-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold text-slate-900">{p.name}</p>
-                <span className="text-xs font-medium text-emerald-700">{p.status}</span>
+                <span className="text-xs font-medium text-blue-700">{p.status}</span>
               </div>
               <p className="mt-1 text-xs text-slate-500">
                 {p.region} · SLA {p.sla_uptime_pct}%
@@ -129,7 +129,7 @@ export const ModelsProductsModule: React.FC<ModelsProductsModuleProps> = ({ mode
                       <td className="py-3 px-4 text-right font-mono tabular-nums font-medium text-slate-900">
                         ${m.retail_input_per_1m.toFixed(2)} / ${m.retail_output_per_1m.toFixed(2)}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono tabular-nums text-emerald-700 font-medium">
+                      <td className="py-3 px-4 text-right font-mono tabular-nums text-blue-700 font-medium">
                         {marginPct}%
                       </td>
                       <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700">
@@ -147,7 +147,7 @@ export const ModelsProductsModule: React.FC<ModelsProductsModuleProps> = ({ mode
         </div>
 
         {showAddModel && (
-          <div className="fixed inset-0 bg-[#14422B]/50 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-[#0B2545]/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white border border-[#DCE5EF] rounded-xl max-w-lg w-full p-6">
               <div className="flex items-center justify-between pb-3 border-b border-[#DCE5EF]">
                 <h3 className="text-base font-semibold text-slate-900">Configure AI Model &amp; Wholesale Cost</h3>
@@ -289,7 +289,7 @@ export const ModelsProductsModule: React.FC<ModelsProductsModuleProps> = ({ mode
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Volume Discount</span>
-                <span className="font-mono tabular-nums text-emerald-700">{p.discount_pct}%</span>
+                <span className="font-mono tabular-nums text-blue-700">{p.discount_pct}%</span>
               </div>
             </div>
           </div>
@@ -297,7 +297,7 @@ export const ModelsProductsModule: React.FC<ModelsProductsModuleProps> = ({ mode
       </div>
 
       {showAddProduct && (
-        <div className="fixed inset-0 bg-[#14422B]/50 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#0B2545]/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-[#DCE5EF] rounded-xl max-w-lg w-full p-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#DCE5EF]">
               <h3 className="text-base font-semibold text-slate-900">Create Commercial Product</h3>

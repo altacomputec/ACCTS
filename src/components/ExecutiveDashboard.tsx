@@ -81,7 +81,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onSelect
                 key={d}
                 onClick={() => setDays(d)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  days === d ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#14422B]'
+                  days === d ? 'bg-white text-[#0068B7] shadow-sm' : 'text-slate-600 hover:text-[#005291]'
                 }`}
               >
                 {d} Days
@@ -149,7 +149,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onSelect
           <p className="mt-2 text-2xl font-semibold text-slate-900 tabular-nums">
             {formatCurrency(f.grossProfitUsd)}
           </p>
-          <p className="mt-1.5 text-xs text-emerald-700 font-medium tabular-nums">
+          <p className="mt-1.5 text-xs text-blue-700 font-medium tabular-nums">
             {f.grossMarginPct}% Gross Margin · Model Cost {formatCurrency(f.modelConsumptionCostUsd)}
           </p>
         </div>
@@ -196,8 +196,8 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onSelect
                   contentStyle={{ borderRadius: 8, borderColor: '#cbd5e1', fontSize: 12 }}
                 />
                 <Area type="monotone" dataKey="revenue_usd" name="Revenue" stroke="#0068B7" fill="#93C5FD" fillOpacity={0.32} strokeWidth={2} />
-                <Area type="monotone" dataKey="cost_usd" name="Wholesale Cost" stroke="#14422B" fill="#A7F3D0" fillOpacity={0.18} strokeWidth={1.5} />
-                <Area type="monotone" dataKey="margin_usd" name="Gross Margin" stroke="#3F8E5B" fill="#A7F3D0" fillOpacity={0.3} strokeWidth={1.75} />
+                <Area type="monotone" dataKey="cost_usd" name="Wholesale Cost" stroke="#0B2545" fill="#BFDBFE" fillOpacity={0.2} strokeWidth={1.5} />
+                <Area type="monotone" dataKey="margin_usd" name="Gross Margin" stroke="#0284C7" fill="#BAE6FD" fillOpacity={0.32} strokeWidth={1.75} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -244,7 +244,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onSelect
           <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider">Infrastructure Health</h4>
           <div className="flex justify-between text-xs"><span className="text-slate-500">GPU Memory Util</span><span className="font-mono tabular-nums text-slate-900">{inf.gpuMemoryUtilizationPct}%</span></div>
           <div className="flex justify-between text-xs"><span className="text-slate-500">Compute Hours (30d)</span><span className="font-mono tabular-nums text-slate-900">{inf.computeHours30d.toLocaleString()} hrs</span></div>
-          <div className="flex justify-between text-xs"><span className="text-slate-500">API Availability</span><span className="font-mono tabular-nums text-emerald-700">{inf.apiAvailabilityPct}%</span></div>
+          <div className="flex justify-between text-xs"><span className="text-slate-500">API Availability</span><span className="font-mono tabular-nums text-blue-700">{inf.apiAvailabilityPct}%</span></div>
           <div className="flex justify-between text-xs"><span className="text-slate-500">Failed / 429 Reqs</span><span className="font-mono tabular-nums text-amber-700">{inf.failedRequests}</span></div>
           <div className="flex justify-between text-xs"><span className="text-slate-500">Saturation Alerts</span><span className="font-mono tabular-nums text-red-700">{inf.capacityAlerts}</span></div>
         </div>
@@ -255,7 +255,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onSelect
           <div className="flex justify-between text-xs"><span className="text-slate-500">At-Risk Accounts</span><span className="font-mono tabular-nums text-red-700">{cust.atRiskCustomers}</span></div>
           <div className="flex justify-between text-xs"><span className="text-slate-500">Average CLV</span><span className="font-mono tabular-nums text-slate-900">{formatCurrency(cust.avgClvUsd)}</span></div>
           <div className="flex justify-between text-xs"><span className="text-slate-500">Average CAC</span><span className="font-mono tabular-nums text-slate-900">{formatCurrency(cust.avgCacUsd)}</span></div>
-          <div className="flex justify-between text-xs"><span className="text-slate-500">Retention Rate</span><span className="font-mono tabular-nums text-emerald-700">{cust.retentionRatePct}%</span></div>
+          <div className="flex justify-between text-xs"><span className="text-slate-500">Retention Rate</span><span className="font-mono tabular-nums text-blue-700">{cust.retentionRatePct}%</span></div>
         </div>
       </div>
 
@@ -293,14 +293,14 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onSelect
                     <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-900">
                       {formatCurrency(row.revenue_usd)}
                     </td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-emerald-700">
+                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-blue-700">
                       {formatCurrency(row.margin_usd)}
                     </td>
                     <td className="py-2.5 px-4 text-right font-mono tabular-nums">
                       <span
                         className={
                           row.health_score >= 75
-                            ? 'text-emerald-700 font-medium'
+                            ? 'text-blue-700 font-medium'
                             : row.health_score >= 55
                               ? 'text-amber-700 font-medium'
                               : 'text-red-700 font-medium'

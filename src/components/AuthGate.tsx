@@ -83,7 +83,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authStatus, onAuthenticated 
     <div className="min-h-screen bg-[#F4F7FA] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#DCE5EF] rounded-xl overflow-hidden">
         {/* Left Brand Panel */}
-        <div className="lg:col-span-5 bg-[#14422B] text-white p-8 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#0B2545] text-white p-8 flex flex-col justify-between">
           <div>
             <div className="bg-white rounded-xl p-3 inline-flex items-center justify-center shadow-sm">
               <img
@@ -97,14 +97,14 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authStatus, onAuthenticated 
             <h1 className="mt-8 text-2xl font-semibold tracking-tight leading-snug text-white">
               Intelligent AI Cloud Services &amp; Token Commerce
             </h1>
-            <p className="mt-3 text-sm text-emerald-50/85 leading-relaxed">
+            <p className="mt-3 text-sm text-blue-50/85 leading-relaxed">
               Unified operating platform for commercial AI model routing, metered token billing, demand forecasting, dynamic pricing governance, and GPU capacity management.
             </p>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-[#1F5D3D] space-y-3 text-xs text-emerald-50/85">
+          <div className="mt-8 pt-6 border-t border-[#163A66] space-y-3 text-xs text-blue-50/85">
             <div className="flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#6FCF97] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#6EC1FF] shrink-0 mt-0.5" />
               <span>Multi-layer agent security with MFA, RBAC, AES-256-GCM encryption, threat detection, and failover control.</span>
             </div>
             <div className="flex items-start gap-2.5">
@@ -112,7 +112,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ authStatus, onAuthenticated 
               <span>Strict multi-tenant isolation separating enterprise staff and customer portal accounts.</span>
             </div>
             <div className="flex items-start gap-2.5">
-              <LockKeyhole className="w-4 h-4 text-[#6FCF97] shrink-0 mt-0.5" />
+              <LockKeyhole className="w-4 h-4 text-[#93C5FD] shrink-0 mt-0.5" />
               <span>Synthetic demonstration dataset pre-loaded across 8 multi-segment organizations.</span>
             </div>
           </div>

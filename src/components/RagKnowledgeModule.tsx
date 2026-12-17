@@ -108,7 +108,7 @@ export const RagKnowledgeModule: React.FC = () => {
         </div>
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-4">
           <p className="text-xs text-slate-500">Internal Knowledge Chunks</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-[#14422B]">
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-[#0B2545]">
             {overview.stats?.internal_chunks || 0}
           </p>
           <p className="mt-1 text-xs text-slate-500">Runbooks, billing, SLA docs</p>
@@ -125,7 +125,7 @@ export const RagKnowledgeModule: React.FC = () => {
           <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
             {(overview.sources || []).length}
           </p>
-          <p className="mt-1 text-xs text-emerald-700 font-medium">Tenant visibility enforced</p>
+          <p className="mt-1 text-xs text-blue-700 font-medium">Tenant visibility enforced</p>
         </div>
       </div>
 
@@ -133,7 +133,7 @@ export const RagKnowledgeModule: React.FC = () => {
         <div
           className={`p-3.5 rounded-xl border text-xs font-medium flex justify-between ${
             banner.type === 'ok'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-blue-50 border-blue-200 text-blue-800'
               : 'bg-red-50 border-red-200 text-red-700'
           }`}
         >
@@ -226,7 +226,7 @@ export const RagKnowledgeModule: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-[#14422B]" />
+            <Database className="w-4 h-4 text-[#0B2545]" />
             <h3 className="text-sm font-semibold text-slate-900">Ingest Internal Knowledge Document</h3>
           </div>
           <form onSubmit={handleIngestInternalDoc} className="space-y-3 text-xs">
@@ -269,7 +269,7 @@ export const RagKnowledgeModule: React.FC = () => {
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#14422B] text-white font-medium rounded-lg hover:bg-[#1D5639]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0B2545] text-white font-medium rounded-lg hover:bg-[#133660]"
             >
               <Plus className="w-3.5 h-3.5" />
               Chunk &amp; Index Internal Doc
@@ -346,7 +346,7 @@ export const RagKnowledgeModule: React.FC = () => {
                     className={`px-2 py-0.5 rounded font-mono text-[11px] ${
                       s.source_type === 'external'
                         ? 'bg-blue-50 text-[#0068B7]'
-                        : 'bg-emerald-50 text-[#14422B]'
+                        : 'bg-sky-50 text-[#0B2545]'
                     }`}
                   >
                     {s.source_type} · {s.visibility}

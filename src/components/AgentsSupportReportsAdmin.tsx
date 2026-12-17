@@ -272,7 +272,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                 RBAC-verified, threat-screened, token-metered, and grounded in internal &amp; external RAG chunks
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-md text-[11px] font-medium">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-blue-50 border border-blue-200 text-blue-800 rounded-md text-[11px] font-medium">
               <ShieldCheck className="w-3.5 h-3.5" />
               Security + RAG Active
             </span>
@@ -306,7 +306,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                       </span>
                     )}
                     {m.securityContext && (
-                      <span className="font-sans text-emerald-700">
+                      <span className="font-sans text-blue-700">
                         RBAC: {m.securityContext.rbacRole} · Threat: {m.securityContext.threatSeverity}
                         {m.securityContext.encryptedAtRest ? ' · AES-256-GCM' : ''}
                       </span>
@@ -409,7 +409,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                       </span>
                     )}
                     {m.securityContext && (
-                      <span className="font-sans text-emerald-700">
+                      <span className="font-sans text-blue-700">
                         Verified ({m.securityContext.rbacRole})
                       </span>
                     )}
@@ -424,7 +424,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => sendFeedback(m.id!, 'helpful')}
-                          className={m.feedback === 'helpful' ? 'text-emerald-700' : 'hover:text-slate-800'}
+                          className={m.feedback === 'helpful' ? 'text-blue-700' : 'hover:text-slate-800'}
                         >
                           <ThumbsUp className="w-3.5 h-3.5" />
                         </button>
@@ -470,7 +470,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                 <div key={t.id} className="p-4 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-slate-900">{t.organization_name}</span>
-                    <span className={t.status === 'resolved' ? 'text-emerald-700' : 'text-amber-700 font-medium'}>
+                    <span className={t.status === 'resolved' ? 'text-blue-700' : 'text-amber-700 font-medium'}>
                       {t.priority} · {t.status}
                     </span>
                   </div>
@@ -599,7 +599,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
   return (
     <div className="space-y-6">
       {adminMsg && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium flex justify-between">
+        <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800 font-medium flex justify-between">
           <span>{adminMsg}</span>
           <button onClick={() => setAdminMsg(null)}>Dismiss</button>
         </div>
@@ -663,7 +663,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                     </td>
                     <td className="py-2.5 px-4 font-medium text-slate-800">{u.role_name}</td>
                     <td className="py-2.5 px-4 text-slate-600">{u.scope}</td>
-                    <td className="py-2.5 px-4 text-emerald-700 font-medium">{u.status}</td>
+                    <td className="py-2.5 px-4 text-blue-700 font-medium">{u.status}</td>
                   </tr>
                 ))}
               </tbody>
@@ -728,7 +728,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
       </div>
 
       {showNewUser && (
-        <div className="fixed inset-0 bg-[#14422B]/50 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-[#0B2545]/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-[#DCE5EF] rounded-xl max-w-md w-full p-6">
             <div className="flex items-center justify-between pb-3 border-b border-[#DCE5EF]">
               <h3 className="text-base font-semibold text-slate-900">Provision Internal Staff Account</h3>

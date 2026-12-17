@@ -115,13 +115,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F4F7FA] flex">
-      {/* Deep Forest Green Sidebar derived from AACTS Green */}
+      {/* Deep Enterprise Navy Blue Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#14422B] text-emerald-50 flex flex-col transition-transform lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#0B2545] text-blue-50 flex flex-col transition-transform lg:translate-x-0 ${
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="p-3 border-b border-[#1F5D3D] flex items-center justify-between gap-2">
+        <div className="p-3 border-b border-[#163A66] flex items-center justify-between gap-2">
           <div className="bg-white rounded-lg px-2.5 py-1.5 flex items-center justify-center flex-1 overflow-hidden">
             <img
               src="/assets/aistudio/image_2b3d0558.png"
@@ -130,7 +130,7 @@ export default function App() {
               className="h-8 w-auto object-contain"
             />
           </div>
-          <button onClick={() => setMobileMenuOpen(false)} className="lg:hidden text-emerald-100/80 hover:text-white p-1">
+          <button onClick={() => setMobileMenuOpen(false)} className="lg:hidden text-blue-100/80 hover:text-white p-1">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -151,7 +151,7 @@ export default function App() {
                     className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                       active
                         ? 'bg-[#0068B7] text-white shadow-sm'
-                        : 'text-emerald-50/85 hover:text-white hover:bg-[#1D5639]'
+                        : 'text-blue-50/85 hover:text-white hover:bg-[#133660]'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -159,7 +159,7 @@ export default function App() {
                   </button>
                 );
               })}
-              <div className="pt-3 mt-3 border-t border-[#1F5D3D]">
+              <div className="pt-3 mt-3 border-t border-[#163A66]">
                 <button
                   onClick={() => {
                     setActiveNav('portal');
@@ -167,8 +167,8 @@ export default function App() {
                   }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
                     activeNav === 'portal'
-                      ? 'bg-[#3F8E5B] text-white'
-                      : 'text-[#9EE0B6] hover:text-white hover:bg-[#1D5639]'
+                      ? 'bg-[#0284C7] text-white'
+                      : 'text-[#93C5FD] hover:text-white hover:bg-[#133660]'
                   }`}
                 >
                   <Users className="w-4 h-4 shrink-0" />
@@ -187,12 +187,12 @@ export default function App() {
           )}
         </nav>
 
-        <div className="p-4 border-t border-[#1F5D3D] text-xs">
+        <div className="p-4 border-t border-[#163A66] text-xs">
           <p className="font-medium text-white truncate">{user.fullName}</p>
-          <p className="text-emerald-100/80 truncate mt-0.5">{user.roleName}</p>
+          <p className="text-blue-100/80 truncate mt-0.5">{user.roleName}</p>
           <button
             onClick={handleLogout}
-            className="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 bg-[#1D5639] text-emerald-50 rounded-lg hover:bg-[#266D49] transition-colors"
+            className="mt-3 w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 bg-[#133660] text-blue-50 rounded-lg hover:bg-[#1D4B80] transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out

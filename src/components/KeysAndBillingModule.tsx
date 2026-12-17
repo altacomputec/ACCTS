@@ -121,7 +121,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
     return (
       <div className="space-y-6">
         {revealedSecret && (
-          <div className="bg-[#14422B] text-white rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-[#0B2545] text-white rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-amber-300">
                 One-Time Secret Display — Copy Now (Never Stored in Plaintext)
@@ -291,13 +291,13 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
                     <td className="py-3 px-4 text-right font-mono tabular-nums">
                       <span className="text-slate-900">{formatCurrency(k.revenue_usd)}</span>
                       <span className="text-slate-400 mx-1">/</span>
-                      <span className="text-emerald-700">{formatCurrency(k.profit_usd)}</span>
+                      <span className="text-blue-700">{formatCurrency(k.profit_usd)}</span>
                     </td>
                     <td className="py-3 px-4">
                       <span
                         className={
                           k.status === 'active'
-                            ? 'text-emerald-700 font-medium'
+                            ? 'text-blue-700 font-medium'
                             : k.status === 'throttled'
                               ? 'text-amber-700 font-medium'
                               : 'text-red-700 font-medium'
@@ -332,7 +332,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
         </div>
 
         {showNewKey && (
-          <div className="fixed inset-0 bg-[#14422B]/50 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-[#0B2545]/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white border border-[#DCE5EF] rounded-xl max-w-md w-full p-6">
               <div className="flex items-center justify-between pb-3 border-b border-[#DCE5EF]">
                 <h3 className="text-base font-semibold text-slate-900">Generate Scoped API Key</h3>
@@ -439,7 +439,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
                   </td>
                   <td className="py-3 px-4 font-mono tabular-nums text-slate-600">{s.renews_at}</td>
                   <td className="py-3 px-4">
-                    <span className={s.status === 'active' ? 'text-emerald-700 font-medium' : 'text-red-700 font-semibold'}>
+                    <span className={s.status === 'active' ? 'text-blue-700 font-medium' : 'text-red-700 font-semibold'}>
                       {s.status}
                     </span>
                   </td>
@@ -456,7 +456,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
   return (
     <div className="space-y-6">
       {statusMsg && (
-        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-medium flex justify-between">
+        <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800 font-medium flex justify-between">
           <span>{statusMsg}</span>
           <button onClick={() => setStatusMsg(null)}>Dismiss</button>
         </div>
@@ -547,7 +547,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
                   <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-600">
                     -{formatCurrencyExact(inv.discount_usd)} / +{formatCurrencyExact(inv.tax_usd)}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums text-emerald-700">
+                  <td className="py-3 px-4 text-right font-mono tabular-nums text-blue-700">
                     {formatCurrencyExact(inv.credits_applied_usd)}
                   </td>
                   <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-slate-900">
@@ -557,7 +557,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
                     <span
                       className={
                         inv.status === 'paid'
-                          ? 'text-emerald-700 font-medium'
+                          ? 'text-blue-700 font-medium'
                           : inv.status === 'overdue'
                             ? 'text-red-700 font-semibold'
                             : 'text-amber-700 font-medium'
@@ -616,7 +616,7 @@ export const KeysAndBillingModule: React.FC<KeysAndBillingModuleProps> = ({ mode
                 </div>
                 <span
                   className={`font-mono tabular-nums font-medium ${
-                    t.amount_usd >= 0 ? 'text-emerald-700' : 'text-slate-700'
+                    t.amount_usd >= 0 ? 'text-blue-700' : 'text-slate-700'
                   }`}
                 >
                   {t.amount_usd >= 0 ? '+' : ''}

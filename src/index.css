@@ -3,11 +3,11 @@
 @theme {
   --color-brand-blue: #0068B7;
   --color-brand-blue-hover: #005291;
-  --color-brand-forest: #14422B;
-  --color-brand-forest-soft: #1D5639;
-  --color-brand-green: #3F8E5B;
-  --color-brand-green-dark: #2D7046;
-  --color-brand-green-soft: #ECF6F0;
+  --color-brand-navy: #0B2545;
+  --color-brand-navy-soft: #133660;
+  --color-brand-accent-blue: #0284C7;
+  --color-brand-accent-dark: #0369A1;
+  --color-brand-blue-soft: #EFF6FF;
   --color-canvas: #F4F7FA;
   --color-hairline: #DCE5EF;
 }

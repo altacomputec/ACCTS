@@ -184,7 +184,7 @@ export const SecurityLayerModule: React.FC = () => {
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-4">
           <p className="text-xs text-slate-500">Secured Agent Requests</p>
           <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{summary.totalRequests}</p>
-          <p className="mt-1 text-xs text-emerald-700 font-medium">11-Layer Guardrail Active</p>
+          <p className="mt-1 text-xs text-blue-700 font-medium">11-Layer Guardrail Active</p>
         </div>
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-4">
           <p className="text-xs text-slate-500">Metered Input / Output</p>
@@ -206,7 +206,7 @@ export const SecurityLayerModule: React.FC = () => {
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-4">
           <p className="text-xs text-slate-500">Data Encryption</p>
           <p className="mt-1 text-sm font-semibold text-slate-900 font-mono">{summary.encryptionAlgorithm}</p>
-          <p className="mt-1 text-xs text-emerald-700 font-medium">
+          <p className="mt-1 text-xs text-blue-700 font-medium">
             MFA Enrolled: {summary.mfaUsersCount}/{summary.totalUsersCount} users
           </p>
         </div>
@@ -247,7 +247,7 @@ export const SecurityLayerModule: React.FC = () => {
         <div
           className={`p-3.5 rounded-xl border text-xs font-medium flex justify-between items-center ${
             banner.type === 'ok'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-blue-50 border-blue-200 text-blue-800'
               : 'bg-red-50 border-red-200 text-red-700'
           }`}
         >
@@ -346,7 +346,7 @@ export const SecurityLayerModule: React.FC = () => {
                           <button
                             onClick={() => togglePolicyField(p.agent_type, 'requireMfa', !p.require_mfa)}
                             className={`px-2 py-1 rounded font-medium ${
-                              p.require_mfa ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+                              p.require_mfa ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-600'
                             }`}
                           >
                             {p.require_mfa ? 'Required' : 'Optional'}
@@ -356,7 +356,7 @@ export const SecurityLayerModule: React.FC = () => {
                           <button
                             onClick={() => togglePolicyField(p.agent_type, 'requireApiKey', !p.require_api_key)}
                             className={`px-2 py-1 rounded font-medium ${
-                              p.require_api_key ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+                              p.require_api_key ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-600'
                             }`}
                           >
                             {p.require_api_key ? 'Strict' : 'Header/Sess'}
@@ -368,7 +368,7 @@ export const SecurityLayerModule: React.FC = () => {
                               togglePolicyField(p.agent_type, 'encryptPayloadAtRest', !p.encrypt_payload_at_rest)
                             }
                             className={`px-2 py-1 rounded font-medium ${
-                              p.encrypt_payload_at_rest ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                              p.encrypt_payload_at_rest ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'
                             }`}
                           >
                             {p.encrypt_payload_at_rest ? 'AES-256' : 'Off'}
@@ -378,7 +378,7 @@ export const SecurityLayerModule: React.FC = () => {
                           <button
                             onClick={() => togglePolicyField(p.agent_type, 'failoverEnabled', !p.failover_enabled)}
                             className={`px-2 py-1 rounded font-medium ${
-                              p.failover_enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'
+                              p.failover_enabled ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-700'
                             }`}
                           >
                             {p.failover_enabled ? 'Active' : 'Disabled'}
@@ -389,7 +389,7 @@ export const SecurityLayerModule: React.FC = () => {
                             <span
                               className={`font-mono font-medium ${
                                 p.circuit_breaker_state === 'closed'
-                                  ? 'text-emerald-700'
+                                  ? 'text-blue-700'
                                   : p.circuit_breaker_state === 'open'
                                     ? 'text-red-700'
                                     : 'text-amber-700'
@@ -430,7 +430,7 @@ export const SecurityLayerModule: React.FC = () => {
               </div>
               <span
                 className={`px-2.5 py-1 rounded-md text-xs font-medium ${
-                  mfaStatus?.mfaEnabled ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                  mfaStatus?.mfaEnabled ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'
                 }`}
               >
                 {mfaStatus?.mfaEnabled ? 'MFA Enabled' : 'Not Enrolled'}
@@ -464,10 +464,10 @@ export const SecurityLayerModule: React.FC = () => {
 
             {enrollData && (
               <div className="space-y-4 border-t border-[#DCE5EF] pt-4 text-xs">
-                <div className="p-3.5 bg-[#14422B] text-white rounded-lg space-y-2">
+                <div className="p-3.5 bg-[#0B2545] text-white rounded-lg space-y-2">
                   <p className="font-semibold text-amber-300">1. Add Secret to Google Authenticator / 1Password</p>
                   <p className="font-mono break-all text-sm">{enrollData.secret}</p>
-                  <p className="font-mono text-[11px] text-emerald-100/80 break-all">{enrollData.otpauthUri}</p>
+                  <p className="font-mono text-[11px] text-blue-100/80 break-all">{enrollData.otpauthUri}</p>
                 </div>
                 <div className="p-3.5 bg-slate-50 border border-[#DCE5EF] rounded-lg">
                   <p className="font-semibold text-slate-900 mb-1.5">2. Store One-Time Backup Codes Securely</p>
@@ -671,7 +671,7 @@ export const SecurityLayerModule: React.FC = () => {
                         {m.input_tokens} / {m.output_tokens}
                       </td>
                       <td className="py-2 px-4 text-right font-mono tabular-nums">{m.latency_ms}ms</td>
-                      <td className="py-2 px-4 font-mono text-emerald-700">{m.security_status}</td>
+                      <td className="py-2 px-4 font-mono text-blue-700">{m.security_status}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -711,7 +711,7 @@ export const SecurityLayerModule: React.FC = () => {
                 <div
                   className={`p-3 rounded-lg border text-xs ${
                     keyVerifyResult.ok
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                      ? 'bg-blue-50 border-blue-200 text-blue-800'
                       : 'bg-red-50 border-red-200 text-red-700'
                   }`}
                 >
@@ -795,7 +795,7 @@ export const SecurityLayerModule: React.FC = () => {
                           {t.severity} ({t.risk_score}/100)
                         </td>
                         <td className="py-2 px-4 text-slate-700">{t.summary}</td>
-                        <td className="py-2 px-4 font-medium text-emerald-700">
+                        <td className="py-2 px-4 font-medium text-blue-700">
                           {t.blocked ? 'Blocked + Encrypted' : 'Logged'}
                         </td>
                       </tr>
@@ -850,7 +850,7 @@ export const SecurityLayerModule: React.FC = () => {
                       <span
                         className={`inline-flex items-center gap-1 font-medium ${
                           c.status === 'compliant'
-                            ? 'text-emerald-700'
+                            ? 'text-blue-700'
                             : c.status === 'warning'
                               ? 'text-amber-700'
                               : 'text-red-700'
