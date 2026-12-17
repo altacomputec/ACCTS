@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Copy, Play, Plus, Send } from 'lucide-react';
+import { Copy, KeyRound, Lock, Play, Plus, Send, ShieldCheck } from 'lucide-react';
 import { apiFetch, formatCurrencyExact, formatTokens } from '../lib/api';
 
 interface CustomerPortalProps {
@@ -16,7 +16,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
   availableCustomers,
   onChangePreviewCustomer,
 }) => {
-  const [tab, setTab] = useState<'overview' | 'models' | 'keys' | 'playground' | 'billing' | 'support'>('overview');
+  const [tab, setTab] = useState<'overview' | 'models' | 'keys' | 'playground' | 'billing' | 'support' | 'security'>('overview');
   const [data, setData] = useState<any>(null);
   const [newKeyName, setNewKeyName] = useState('');
   const [revealedKey, setRevealedKey] = useState<string | null>(null);
@@ -25,24 +25,43 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
   // Playground
   const [pgModelId, setPgModelId] = useState('mod_gemini_hydrogen');
   const [pgPrompt, setPgPrompt] = useState('Summarize the top 3 security best practices for enterprise LLM API keys.');
+  const [pgUseRag, setPgUseRag] = useState(true);
+  const [pgSourceScope, setPgSourceScope] = useState<'all' | 'internal' | 'external'>('all');
+  const [pgApiKey, setPgApiKey] = useState('');
+  const [pgSimulateFailover, setPgSimulateFailover] = useState(false);
   const [pgOutput, setPgOutput] = useState<any>(null);
   const [pgBusy, setPgBusy] = useState(false);
   const [pgError, setPgError] = useState<string | null>(null);
 
   // Tenant-Isolated RAG Support
   const [supQuestion, setSupQuestion] = useState('');
-  const [supMessages, setSupMessages] = useState<Array<{ role: string; text: string; sources?: string[] }>>([]);
+  const [supMessages, setSupMessages] = useState<Array<{ role: string; text: string; sources?: string[]; metering?: any; securityContext?: any }>>([]);
   const [supBusy, setSupBusy] = useState(false);
 
   // Ticket Form
   const [ticketSubject, setTicketSubject] = useState('');
   const [ticketDesc, setTicketDesc] = useState('');
 
+  // Customer Security & MFA
+  const [secData, setSecData] = useState<any>(null);
+  const [mfaStatus, setMfaStatus] = useState<any>(null);
+  const [mfaEnroll, setMfaEnroll] = useState<{ secret: string; otpauthUri: string; backupCodes: string[] } | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
+  const [verifyKeyInput, setVerifyKeyInput] = useState('');
+  const [verifyKeyRes, setVerifyKeyRes] = useState<any>(null);
+  const [secNotice, setSecNotice] = useState<string | null>(null);
+
   const targetCustomerParam = customerId ? `?customerId=${encodeURIComponent(customerId)}` : '';
 
   const load = async () => {
     const res = await apiFetch(`/portal/overview${targetCustomerParam}`);
     setData(res);
+    const [sec, mfa] = await Promise.all([
+      apiFetch(`/security/overview${targetCustomerParam}`).catch(() => null),
+      apiFetch('/auth/mfa/status').catch(() => null),
+    ]);
+    if (sec) setSecData(sec);
+    if (mfa) setMfaStatus(mfa);
   };
 
   useEffect(() => {
@@ -90,9 +109,19 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
     setPgBusy(true);
     setPgError(null);
     try {
+      const headers: Record<string, string> = {};
+      if (pgApiKey.trim()) headers['x-api-key'] = pgApiKey.trim();
       const res = await apiFetch('/gateway/playground', {
         method: 'POST',
-        body: JSON.stringify({ customerId: data.customer.id, modelId: pgModelId, prompt: pgPrompt }),
+        headers,
+        body: JSON.stringify({
+          customerId: data.customer.id,
+          modelId: pgModelId,
+          prompt: pgPrompt,
+          useRag: pgUseRag,
+          sourceScope: pgSourceScope,
+          simulatePrimaryFailure: pgSimulateFailover,
+        }),
       });
       setPgOutput(res);
       load();
@@ -115,7 +144,17 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
         method: 'POST',
         body: JSON.stringify({ customerId: data.customer.id, question: q }),
       });
-      setSupMessages((prev) => [...prev, { role: 'assistant', text: res.answer, sources: res.sources }]);
+      setSupMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: res.answer,
+          sources: res.sources,
+          metering: res.metering,
+          securityContext: res.securityContext,
+        },
+      ]);
+      load();
     } catch (err: any) {
       setSupMessages((prev) => [...prev, { role: 'assistant', text: err?.message || 'Assistant error' }]);
     } finally {
@@ -137,6 +176,41 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
     setTicketSubject('');
     setTicketDesc('');
     load();
+  };
+
+  const handlePortalMfaEnroll = async () => {
+    setSecNotice(null);
+    const res = await apiFetch('/auth/mfa/enroll', { method: 'POST' });
+    setMfaEnroll(res);
+    setMfaCode('');
+  };
+
+  const handlePortalMfaActivate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSecNotice(null);
+    try {
+      await apiFetch('/auth/mfa/activate', { method: 'POST', body: JSON.stringify({ code: mfaCode }) });
+      setMfaEnroll(null);
+      setMfaCode('');
+      setSecNotice('TOTP Multi-Factor Authentication activated.');
+      load();
+    } catch (err: any) {
+      setSecNotice(err?.message || 'Invalid MFA code.');
+    }
+  };
+
+  const handlePortalVerifyKey = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSecNotice(null);
+    try {
+      const res = await apiFetch('/security/verify-key', {
+        method: 'POST',
+        body: JSON.stringify({ rawApiKey: verifyKeyInput, customerId: data.customer.id }),
+      });
+      setVerifyKeyRes(res);
+    } catch (err: any) {
+      setVerifyKeyRes({ verified: false, reason: err?.message || 'Key verification denied.' });
+    }
   };
 
   return (
@@ -166,8 +240,8 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
             </select>
           )}
 
-          <div className="flex items-center gap-1 p-1 bg-[#EFF4F9] rounded-lg">
-            {(['overview', 'models', 'keys', 'playground', 'billing', 'support'] as const).map((t) => (
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EFF4F9] rounded-lg">
+            {(['overview', 'models', 'keys', 'playground', 'billing', 'support', 'security'] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
@@ -343,14 +417,20 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
 
       {tab === 'playground' && (
         <div className="bg-white border border-[#DCE5EF] rounded-xl p-6 space-y-4">
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">API Testing Playground (Live Metered Execution)</h3>
-            <p className="text-xs text-slate-500">
-              Executes against the server-side AI Gateway, meters token usage deterministically, and updates your wallet balance
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">API Testing Playground (Secured &amp; RAG-Enabled)</h3>
+              <p className="text-xs text-slate-500">
+                Protected by API Key verification, threat screening, tenant isolation, token metering, failover control, and public RAG grounding
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded text-[11px] font-medium">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Security Layer Enforced
+            </span>
           </div>
           <form onSubmit={handleRunPlayground} className="space-y-3 text-xs">
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <select
                 value={pgModelId}
                 onChange={(e) => setPgModelId(e.target.value)}
@@ -362,6 +442,36 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                   </option>
                 ))}
               </select>
+              <input
+                type="password"
+                value={pgApiKey}
+                onChange={(e) => setPgApiKey(e.target.value)}
+                placeholder="Optional raw key (sk_strat_...)"
+                className="px-3 py-2 border border-[#DCE5EF] rounded-lg font-mono w-56"
+              />
+              <label className="flex items-center gap-1.5 text-slate-700 cursor-pointer">
+                <input type="checkbox" checked={pgUseRag} onChange={(e) => setPgUseRag(e.target.checked)} />
+                <span>Ground with RAG</span>
+              </label>
+              {pgUseRag && (
+                <select
+                  value={pgSourceScope}
+                  onChange={(e) => setPgSourceScope(e.target.value as any)}
+                  className="px-2.5 py-2 border border-[#DCE5EF] rounded-lg"
+                >
+                  <option value="all">Public Internal + External</option>
+                  <option value="internal">Public Docs Only</option>
+                  <option value="external">External Advisories</option>
+                </select>
+              )}
+              <label className="flex items-center gap-1.5 text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={pgSimulateFailover}
+                  onChange={(e) => setPgSimulateFailover(e.target.checked)}
+                />
+                <span>Simulate Failover</span>
+              </label>
               <button
                 type="submit"
                 disabled={pgBusy}
@@ -381,18 +491,39 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
           {pgError && <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">{pgError}</div>}
           {pgOutput && (
             <div className="p-4 bg-slate-50 border border-[#DCE5EF] rounded-lg space-y-2 text-xs">
-              <div className="flex flex-wrap justify-between text-slate-500 font-mono">
+              <div className="flex flex-wrap justify-between gap-2 text-slate-600 font-mono">
                 <span>
-                  Latency: {pgOutput.latencyMs}ms · Tokens: {pgOutput.inputTokens} in / {pgOutput.outputTokens} out
+                  Latency: {pgOutput.latencyMs}ms · Tokens: {pgOutput.inputTokens} in / {pgOutput.outputTokens} out · Model:{' '}
+                  {pgOutput.metering?.executedModel || pgOutput.routedModelId}
                 </span>
                 <span>
                   Charge: {formatCurrencyExact(pgOutput.billedAmountUsd)} · Balance:{' '}
                   {formatCurrencyExact(pgOutput.walletBalanceAfterUsd)}
                 </span>
               </div>
+              {pgOutput.securityContext && (
+                <div className="flex flex-wrap gap-2 text-[11px]">
+                  <span className="px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded">
+                    Key Mode: {pgOutput.securityContext.apiKeyMode}
+                  </span>
+                  <span className="px-2 py-0.5 bg-slate-100 border border-slate-200 text-slate-700 rounded">
+                    Tenant: {pgOutput.securityContext.tenantCustomerId}
+                  </span>
+                  {pgOutput.metering?.failoverTriggered && (
+                    <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-medium">
+                      Failover Recovered
+                    </span>
+                  )}
+                </div>
+              )}
               <div className="text-slate-800 whitespace-pre-wrap leading-relaxed pt-2 border-t border-[#DCE5EF]">
                 {pgOutput.output}
               </div>
+              {pgOutput.ragSources && pgOutput.ragSources.length > 0 && (
+                <p className="pt-2 border-t border-[#DCE5EF] text-[11px] text-slate-500">
+                  RAG Grounding: {pgOutput.ragSources.join(' · ')}
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -476,7 +607,12 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                   }`}
                 >
                   <div className="whitespace-pre-wrap">{m.text}</div>
-                  {m.sources && <p className="mt-1.5 text-slate-500">Sources: {m.sources.join(' · ')}</p>}
+                  {m.metering && (
+                    <p className="mt-1.5 text-[11px] font-mono text-slate-500">
+                      Tokens: {m.metering.inputTokens} in / {m.metering.outputTokens} out · {m.metering.executedModel}
+                    </p>
+                  )}
+                  {m.sources && <p className="mt-1 text-slate-500">Sources: {m.sources.join(' · ')}</p>}
                 </div>
               ))}
               {supBusy && <p className="text-xs text-slate-500">Searching knowledge base...</p>}
@@ -523,6 +659,156 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
                   <span className="text-slate-500">{t.status}</span>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'security' && (
+        <div className="space-y-5">
+          {secNotice && (
+            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800">
+              {secNotice}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Tenant MFA Card */}
+            <div className="bg-white border border-[#DCE5EF] rounded-xl p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900">Multi-Factor Authentication (TOTP)</h3>
+                  <p className="text-xs text-slate-500">AES-256-GCM encrypted secret &amp; single-use backup codes</p>
+                </div>
+                <Lock className="w-4 h-4 text-[#0068B7]" />
+              </div>
+
+              <div className="p-3 bg-slate-50 border border-[#DCE5EF] rounded-lg text-xs flex items-center justify-between">
+                <span>
+                  Status: <strong className="text-slate-900">{mfaStatus?.mfaEnabled ? 'Enabled' : 'Not Enrolled'}</strong>
+                </span>
+                {!mfaStatus?.mfaEnabled && !mfaEnroll && (
+                  <button
+                    onClick={handlePortalMfaEnroll}
+                    className="px-3 py-1.5 bg-[#0068B7] text-white rounded-md font-medium"
+                  >
+                    Enroll Authenticator
+                  </button>
+                )}
+              </div>
+
+              {mfaEnroll && (
+                <form onSubmit={handlePortalMfaActivate} className="space-y-3 text-xs border-t border-[#DCE5EF] pt-3">
+                  <div>
+                    <p className="font-medium text-slate-700">Authenticator Setup Secret</p>
+                    <p className="font-mono bg-slate-100 p-2 rounded mt-1 break-all">{mfaEnroll.secret}</p>
+                  </div>
+                  <div>
+                    <p className="font-medium text-slate-700">One-Time Backup Codes</p>
+                    <p className="font-mono text-[11px] bg-slate-100 p-2 rounded mt-1">
+                      {mfaEnroll.backupCodes.join('  ')}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      required
+                      value={mfaCode}
+                      onChange={(e) => setMfaCode(e.target.value)}
+                      placeholder="Enter 6-digit TOTP code"
+                      className="flex-1 px-3 py-2 border border-[#DCE5EF] rounded-lg font-mono"
+                    />
+                    <button type="submit" className="px-4 py-2 bg-[#14422B] text-white rounded-lg font-medium">
+                      Activate
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+
+            {/* Tenant API Key Verification Card */}
+            <div className="bg-white border border-[#DCE5EF] rounded-xl p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900">API Key Verification &amp; Tenant Guard</h3>
+                  <p className="text-xs text-slate-500">Verify key status, SHA-256 hash match, and tenant boundary</p>
+                </div>
+                <KeyRound className="w-4 h-4 text-[#0068B7]" />
+              </div>
+
+              <form onSubmit={handlePortalVerifyKey} className="flex gap-2 text-xs">
+                <input
+                  type="password"
+                  value={verifyKeyInput}
+                  onChange={(e) => setVerifyKeyInput(e.target.value)}
+                  placeholder="Paste sk_strat_... key to test verification"
+                  className="flex-1 px-3 py-2 border border-[#DCE5EF] rounded-lg font-mono"
+                />
+                <button type="submit" className="px-4 py-2 bg-[#0068B7] text-white rounded-lg font-medium">
+                  Verify Key
+                </button>
+              </form>
+
+              {verifyKeyRes && (
+                <div
+                  className={`p-3 rounded-lg text-xs border ${
+                    verifyKeyRes.verified
+                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                      : 'bg-red-50 border-red-200 text-red-700'
+                  }`}
+                >
+                  {verifyKeyRes.verified
+                    ? `Verified (${verifyKeyRes.mode}) · Prefix ${verifyKeyRes.keyPrefix || 'Active Tenant Principal'}`
+                    : verifyKeyRes.reason}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Tenant-Isolated Agent Metering Ledger */}
+          <div className="bg-white border border-[#DCE5EF] rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-[#DCE5EF] flex items-center justify-between">
+              <h4 className="text-xs font-semibold text-slate-900 uppercase tracking-wider">
+                Tenant Agent Token Metering &amp; Failover History
+              </h4>
+              <span className="text-xs text-slate-500 font-mono">
+                {formatTokens(secData?.totals?.inputTokens || 0)} in / {formatTokens(secData?.totals?.outputTokens || 0)} out
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-[#DCE5EF] bg-slate-50 text-slate-500">
+                    <th className="py-2.5 px-4 font-medium">Timestamp</th>
+                    <th className="py-2.5 px-4 font-medium">Agent</th>
+                    <th className="py-2.5 px-4 font-medium">Executed Model</th>
+                    <th className="py-2.5 px-4 font-medium text-right">In / Out Tokens</th>
+                    <th className="py-2.5 px-4 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {(secData?.recentMetering || []).map((row: any) => (
+                    <tr key={row.id}>
+                      <td className="py-2 px-4 font-mono text-slate-500">{row.created_at}</td>
+                      <td className="py-2 px-4 font-medium text-slate-900">{row.agent_type}</td>
+                      <td className="py-2 px-4 font-mono text-slate-700">
+                        {row.executed_model}
+                        {row.failover_triggered ? ' (failover)' : ''}
+                      </td>
+                      <td className="py-2 px-4 text-right font-mono tabular-nums">
+                        {row.input_tokens} / {row.output_tokens}
+                      </td>
+                      <td className="py-2 px-4 text-emerald-700 font-medium">{row.status}</td>
+                    </tr>
+                  ))}
+                  {(!secData?.recentMetering || secData.recentMetering.length === 0) && (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-slate-400">
+                        Run a Playground or Support Assistant query to record tenant-scoped token metering events.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
             </div>
           </div>
         </div>

@@ -12,8 +12,10 @@ export type NavSection =
   | 'fraud'
   | 'infrastructure'
   | 'assistant'
+  | 'rag'
   | 'support'
   | 'reports'
+  | 'security'
   | 'admin'
   | 'portal';
 
@@ -24,6 +26,8 @@ export interface AuthUser {
   roleName: string;
   scope: 'internal' | 'customer';
   customerId: string | null;
+  mfaEnabled?: boolean;
+  mfaVerified?: boolean;
 }
 
 export interface AuthStatus {

@@ -3,6 +3,7 @@ import type Database from 'better-sqlite3';
 import { verifyAndHashSessionToken } from '../security/crypto';
 
 export interface AuthContext {
+  sessionId: string;
   userId: string;
   email: string;
   fullName: string;
@@ -11,6 +12,8 @@ export interface AuthContext {
   scope: 'internal' | 'customer';
   customerId: string | null;
   orgId: string;
+  mfaEnabled: boolean;
+  mfaVerified: boolean;
 }
 
 declare global {
@@ -39,11 +42,15 @@ export function createAuthMiddleware(db: Database.Database) {
     const sessionRow = db
       .prepare(
         `SELECT s.id as session_id, s.expires_at,
-                u.id as user_id, u.email, u.full_name, u.customer_id, u.org_id, u.status,
-                r.id as role_id, r.name as role_name, r.scope
+                u.id as user_id, u.email, u.full_name, u.customer_id, u.org_id, u.status, u.mfa_enabled,
+                r.id as role_id, r.name as role_name, r.scope,
+                COALESCE(ss.mfa_verified, 0) as mfa_verified,
+                COALESCE(um.enabled, 0) as totp_enabled
          FROM sessions s
          JOIN users u ON u.id = s.user_id
          JOIN roles r ON r.id = u.role_id
+         LEFT JOIN session_security ss ON ss.session_id = s.id
+         LEFT JOIN user_mfa um ON um.user_id = u.id
          WHERE s.token_hash = ?`
       )
       .get(tokenHash) as
@@ -56,9 +63,12 @@ export function createAuthMiddleware(db: Database.Database) {
           customer_id: string | null;
           org_id: string;
           status: string;
+          mfa_enabled: number;
           role_id: string;
           role_name: string;
           scope: 'internal' | 'customer';
+          mfa_verified: number;
+          totp_enabled: number;
         }
       | undefined;
 
@@ -79,6 +89,7 @@ export function createAuthMiddleware(db: Database.Database) {
     }
 
     req.auth = {
+      sessionId: sessionRow.session_id,
       userId: sessionRow.user_id,
       email: sessionRow.email,
       fullName: sessionRow.full_name,
@@ -87,6 +98,8 @@ export function createAuthMiddleware(db: Database.Database) {
       scope: sessionRow.scope,
       customerId: sessionRow.customer_id,
       orgId: sessionRow.org_id,
+      mfaEnabled: Boolean(sessionRow.totp_enabled),
+      mfaVerified: Boolean(sessionRow.mfa_verified),
     };
     next();
   };

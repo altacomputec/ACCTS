@@ -13,6 +13,25 @@ export interface LlmCompletionResponse {
   model: string;
   inputTokensEst: number;
   outputTokensEst: number;
+  cachedTokensEst?: number;
+  meteringSource: 'provider_usage' | 'deterministic_estimate';
+}
+
+export interface FailoverExecutionRequest extends LlmCompletionRequest {
+  primaryModel: string;
+  fallbackModels: string[];
+  failoverEnabled: boolean;
+  circuitOpen?: boolean;
+  simulatePrimaryFailure?: boolean;
+  deterministicFallback?: () => string;
+}
+
+export interface FailoverExecutionResponse extends LlmCompletionResponse {
+  primaryModel: string;
+  executedModel: string;
+  failoverTriggered: boolean;
+  failoverReason: string | null;
+  attempts: Array<{ model: string; status: 'succeeded' | 'failed' | 'skipped_circuit_open'; error?: string }>;
 }
 
 export interface LlmProviderAdapter {
@@ -22,7 +41,7 @@ export interface LlmProviderAdapter {
 
 /**
  * Active server-side Gemini Interactions API adapter.
- * Architecture supports registering additional adapters (e.g. Anthropic Claude) without changing callers.
+ * Architecture supports registering additional adapters without changing callers.
  */
 class GeminiInteractionsAdapter implements LlmProviderAdapter {
   readonly providerName = 'Google Gemini (@google/genai Interactions API)';
@@ -54,8 +73,17 @@ class GeminiInteractionsAdapter implements LlmProviderAdapter {
       throw new Error('Empty response returned from LLM provider.');
     }
 
-    const inputTokensEst = Math.max(120, Math.round((req.systemInstruction.length + req.prompt.length) / 4));
-    const outputTokensEst = Math.max(60, Math.round(text.length / 4));
+    const usageIn = interaction.usage?.total_input_tokens;
+    const usageOut = interaction.usage?.total_output_tokens;
+    const usageCached = interaction.usage?.total_cached_tokens ?? 0;
+
+    const hasRealUsage = typeof usageIn === 'number' && usageIn > 0 && typeof usageOut === 'number' && usageOut > 0;
+    const inputTokensEst = hasRealUsage
+      ? usageIn!
+      : Math.max(120, Math.round((req.systemInstruction.length + req.prompt.length) / 4));
+    const outputTokensEst = hasRealUsage
+      ? usageOut!
+      : Math.max(60, Math.round(text.length / 4));
 
     return {
       text,
@@ -63,6 +91,8 @@ class GeminiInteractionsAdapter implements LlmProviderAdapter {
       model,
       inputTokensEst,
       outputTokensEst,
+      cachedTokensEst: usageCached,
+      meteringSource: hasRealUsage ? 'provider_usage' : 'deterministic_estimate',
     };
   }
 }
@@ -71,6 +101,100 @@ const activeAdapter: LlmProviderAdapter = new GeminiInteractionsAdapter();
 
 export function getLlmAdapter(): LlmProviderAdapter {
   return activeAdapter;
+}
+
+/**
+ * Executes an LLM completion with automatic multi-model failover, circuit breaker awareness,
+ * and optional deterministic telemetry recovery if all upstream endpoints fail.
+ */
+export async function completeWithFailover(req: FailoverExecutionRequest): Promise<FailoverExecutionResponse> {
+  const attempts: FailoverExecutionResponse['attempts'] = [];
+  const primaryModel = req.primaryModel || 'gemini-4-hydrogen';
+  let failoverReason: string | null = null;
+
+  // 1. Try primary model unless circuit breaker is open or failure simulation is requested
+  if (req.circuitOpen) {
+    failoverReason = `Circuit breaker open for ${primaryModel}`;
+    attempts.push({ model: primaryModel, status: 'skipped_circuit_open', error: failoverReason });
+  } else if (req.simulatePrimaryFailure) {
+    failoverReason = `Simulated upstream outage on ${primaryModel}`;
+    attempts.push({ model: primaryModel, status: 'failed', error: failoverReason });
+  } else {
+    try {
+      const res = await activeAdapter.complete({
+        systemInstruction: req.systemInstruction,
+        prompt: req.prompt,
+        model: primaryModel,
+      });
+      attempts.push({ model: primaryModel, status: 'succeeded' });
+      return {
+        ...res,
+        primaryModel,
+        executedModel: primaryModel,
+        failoverTriggered: false,
+        failoverReason: null,
+        attempts,
+      };
+    } catch (err: any) {
+      const reasonMsg: string = err?.message || `Primary model ${primaryModel} failed`;
+      failoverReason = reasonMsg;
+      attempts.push({ model: primaryModel, status: 'failed', error: reasonMsg });
+    }
+  }
+
+  if (!req.failoverEnabled) {
+    throw new Error(failoverReason || 'Primary model failed and failover control is disabled.');
+  }
+
+  // 2. Iterate through fallback chain
+  for (const fallbackModel of req.fallbackModels) {
+    if (fallbackModel === 'deterministic-telemetry-fallback') {
+      if (req.deterministicFallback) {
+        const text = req.deterministicFallback();
+        const inputTokensEst = Math.max(80, Math.round((req.systemInstruction.length + req.prompt.length) / 4));
+        const outputTokensEst = Math.max(50, Math.round(text.length / 4));
+        attempts.push({ model: fallbackModel, status: 'succeeded' });
+        return {
+          text,
+          provider: 'Stratum Failover Resilience Engine (Grounded Telemetry)',
+          model: fallbackModel,
+          inputTokensEst,
+          outputTokensEst,
+          cachedTokensEst: 0,
+          meteringSource: 'deterministic_estimate',
+          primaryModel,
+          executedModel: fallbackModel,
+          failoverTriggered: true,
+          failoverReason,
+          attempts,
+        };
+      }
+      continue;
+    }
+
+    try {
+      const res = await activeAdapter.complete({
+        systemInstruction: req.systemInstruction,
+        prompt: req.prompt,
+        model: fallbackModel,
+      });
+      attempts.push({ model: fallbackModel, status: 'succeeded' });
+      return {
+        ...res,
+        primaryModel,
+        executedModel: fallbackModel,
+        failoverTriggered: true,
+        failoverReason,
+        attempts,
+      };
+    } catch (err: any) {
+      const msg = err?.message || `Fallback model ${fallbackModel} failed`;
+      attempts.push({ model: fallbackModel, status: 'failed', error: msg });
+      failoverReason = `${failoverReason}; ${msg}`;
+    }
+  }
+
+  throw new Error(`All primary and failover models failed: ${failoverReason}`);
 }
 
 export interface RetrievedKnowledgeChunk {

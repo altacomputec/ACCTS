@@ -1,6 +1,8 @@
 import Database from 'better-sqlite3';
 import fs from 'fs';
 import path from 'path';
+import { seedSecurityLayerDefaults } from '../services/agentSecurityLayer';
+import { seedRagLayerDefaults } from '../services/ragLayer';
 
 let dbInstance: Database.Database | null = null;
 
@@ -28,6 +30,13 @@ export function initDatabase(customPath?: string): Database.Database {
   db.pragma('foreign_keys = ON');
 
   runMigrations(db);
+
+  // If database was already seeded prior to 002/003 migrations, populate defaults idempotently
+  const orgCount = db.prepare('SELECT COUNT(*) as cnt FROM organizations').get() as { cnt: number };
+  if (orgCount.cnt > 0) {
+    seedSecurityLayerDefaults(db);
+    seedRagLayerDefaults(db);
+  }
 
   if (!customPath) {
     dbInstance = db;

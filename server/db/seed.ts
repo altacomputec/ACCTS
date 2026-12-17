@@ -1,5 +1,7 @@
 import type Database from 'better-sqlite3';
 import { createId, hashApiKey } from '../security/crypto';
+import { seedSecurityLayerDefaults } from '../services/agentSecurityLayer';
+import { seedRagLayerDefaults } from '../services/ragLayer';
 
 export function seedDatabaseIfEmpty(db: Database.Database): void {
   const orgCount = db.prepare('SELECT COUNT(*) as cnt FROM organizations').get() as { cnt: number };
@@ -446,4 +448,6 @@ export function seedDatabaseIfEmpty(db: Database.Database): void {
   });
 
   insertAll();
+  seedSecurityLayerDefaults(db);
+  seedRagLayerDefaults(db);
 }

@@ -17,20 +17,37 @@ interface AgentsSupportReportsAdminProps {
   mode: 'assistant' | 'support' | 'reports' | 'admin';
 }
 
+interface AgentMessage {
+  id?: string;
+  role: string;
+  text: string;
+  sources?: string[];
+  confidence?: number;
+  feedback?: string;
+  securityContext?: any;
+  metering?: any;
+  ragChunks?: Array<{ citationTag: string; title: string; sourceType: string; score: number }>;
+}
+
 export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps> = ({ mode }) => {
   // Commercial Ops Agent
-  const [opsMessages, setOpsMessages] = useState<Array<{ role: string; text: string; sources?: string[]; confidence?: number }>>([]);
+  const [opsMessages, setOpsMessages] = useState<AgentMessage[]>([]);
   const [opsPrompt, setOpsPrompt] = useState('');
   const [opsSessionId, setOpsSessionId] = useState<string | undefined>(undefined);
   const [opsBusy, setOpsBusy] = useState(false);
   const [opsError, setOpsError] = useState<string | null>(null);
+  const [opsSourceScope, setOpsSourceScope] = useState<'all' | 'internal' | 'external'>('all');
+  const [opsSimulateFailover, setOpsSimulateFailover] = useState(false);
+  const [agentApiKey, setAgentApiKey] = useState('');
 
   // Support & RAG Assistant
   const [supportData, setSupportData] = useState<any>(null);
   const [ragQuestion, setRagQuestion] = useState('');
-  const [ragMessages, setRagMessages] = useState<Array<{ id?: string; role: string; text: string; sources?: string[]; confidence?: number; feedback?: string }>>([]);
+  const [ragMessages, setRagMessages] = useState<AgentMessage[]>([]);
   const [ragBusy, setRagBusy] = useState(false);
   const [ragError, setRagError] = useState<string | null>(null);
+  const [ragSourceScope, setRagSourceScope] = useState<'all' | 'internal' | 'external'>('all');
+  const [ragSimulateFailover, setRagSimulateFailover] = useState(false);
 
   // Reports
   const [reportType, setReportType] = useState('customer_profitability');
@@ -66,14 +83,30 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
     setOpsPrompt('');
     setOpsBusy(true);
     try {
+      const headers: Record<string, string> = {};
+      if (agentApiKey.trim()) headers['x-api-key'] = agentApiKey.trim();
       const res = await apiFetch('/agents/commercial-ops', {
         method: 'POST',
-        body: JSON.stringify({ question: q, sessionId: opsSessionId }),
+        headers,
+        body: JSON.stringify({
+          question: q,
+          sessionId: opsSessionId,
+          sourceScope: opsSourceScope,
+          simulatePrimaryFailure: opsSimulateFailover,
+        }),
       });
       setOpsSessionId(res.sessionId);
       setOpsMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: res.answer, sources: res.sources, confidence: res.confidencePct },
+        {
+          role: 'assistant',
+          text: res.answer,
+          sources: res.sources,
+          confidence: res.confidencePct,
+          securityContext: res.securityContext,
+          metering: res.metering,
+          ragChunks: res.ragChunks,
+        },
       ]);
     } catch (err: any) {
       setOpsError(err?.message || 'Agent request failed');
@@ -91,9 +124,16 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
     setRagQuestion('');
     setRagBusy(true);
     try {
+      const headers: Record<string, string> = {};
+      if (agentApiKey.trim()) headers['x-api-key'] = agentApiKey.trim();
       const res = await apiFetch('/agents/support', {
         method: 'POST',
-        body: JSON.stringify({ question: q }),
+        headers,
+        body: JSON.stringify({
+          question: q,
+          sourceScope: ragSourceScope,
+          simulatePrimaryFailure: ragSimulateFailover,
+        }),
       });
       setRagMessages((prev) => [
         ...prev,
@@ -103,6 +143,9 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
           text: res.answer,
           sources: res.sources,
           confidence: res.confidencePct,
+          securityContext: res.securityContext,
+          metering: res.metering,
+          ragChunks: res.ragChunks,
         },
       ]);
     } catch (err: any) {
@@ -171,10 +214,42 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-4 bg-white border border-[#DCE5EF] rounded-xl p-5 space-y-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">Executive Prompts</h3>
+            <h3 className="text-sm font-semibold text-slate-900">Executive Prompts &amp; Security Controls</h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Grounded directly in live SQLite telemetry, forecasting ensembles, and risk engines
+              Grounded in live SQLite telemetry, RAG sources, and guarded by the 11-capability Security Layer
             </p>
+          </div>
+          <div className="p-3 bg-slate-50 border border-[#DCE5EF] rounded-lg space-y-2.5 text-xs">
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">RAG Source Scope</label>
+              <select
+                value={opsSourceScope}
+                onChange={(e) => setOpsSourceScope(e.target.value as any)}
+                className="w-full px-2.5 py-1.5 bg-white border border-[#DCE5EF] rounded-md text-xs"
+              >
+                <option value="all">All Knowledge (Internal + External)</option>
+                <option value="internal">Internal Docs &amp; Runbooks Only</option>
+                <option value="external">External Advisories &amp; Intel Only</option>
+              </select>
+            </div>
+            <div>
+              <label className="block font-medium text-slate-700 mb-1">Optional API Key (x-api-key)</label>
+              <input
+                type="password"
+                value={agentApiKey}
+                onChange={(e) => setAgentApiKey(e.target.value)}
+                placeholder="sk_strat_... (optional when key policy off)"
+                className="w-full px-2.5 py-1.5 bg-white border border-[#DCE5EF] rounded-md text-xs font-mono"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={opsSimulateFailover}
+                onChange={(e) => setOpsSimulateFailover(e.target.checked)}
+              />
+              <span>Simulate Primary Outage (Test Failover Control)</span>
+            </label>
           </div>
           <div className="space-y-2">
             {quickQuestions.map((q) => (
@@ -189,14 +264,18 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
           </div>
         </div>
 
-        <div className="lg:col-span-8 bg-white border border-[#DCE5EF] rounded-xl flex flex-col h-[620px]">
-          <div className="px-5 py-4 border-b border-[#DCE5EF] flex items-center justify-between">
+        <div className="lg:col-span-8 bg-white border border-[#DCE5EF] rounded-xl flex flex-col h-[640px]">
+          <div className="px-5 py-4 border-b border-[#DCE5EF] flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-slate-900">AI Commercial Operations Agent</h3>
               <p className="text-xs text-slate-500">
-                Separates actual results, forecasts, and AI recommendations without fabricating metrics
+                RBAC-verified, threat-screened, token-metered, and grounded in internal &amp; external RAG chunks
               </p>
             </div>
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-md text-[11px] font-medium">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Security + RAG Active
+            </span>
           </div>
 
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
@@ -215,14 +294,33 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                 }`}
               >
                 <div className="whitespace-pre-wrap">{m.text}</div>
+                {m.metering && (
+                  <div className="mt-2.5 pt-2 border-t border-[#DCE5EF] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-600">
+                    <span>
+                      Tokens: {m.metering.inputTokens} in / {m.metering.outputTokens} out ({m.metering.latencyMs}ms)
+                    </span>
+                    <span>Model: {m.metering.executedModel}</span>
+                    {m.metering.failoverTriggered && (
+                      <span className="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-sans font-medium">
+                        Failover Recovered
+                      </span>
+                    )}
+                    {m.securityContext && (
+                      <span className="font-sans text-emerald-700">
+                        RBAC: {m.securityContext.rbacRole} · Threat: {m.securityContext.threatSeverity}
+                        {m.securityContext.encryptedAtRest ? ' · AES-256-GCM' : ''}
+                      </span>
+                    )}
+                  </div>
+                )}
                 {m.sources && (
-                  <p className="mt-2 pt-2 border-t border-[#DCE5EF] text-slate-500">
+                  <p className="mt-1.5 text-[11px] text-slate-500">
                     Sources: {m.sources.join(' · ')} · Confidence {m.confidence}%
                   </p>
                 )}
               </div>
             ))}
-            {opsBusy && <p className="text-xs text-slate-500">Querying authorized telemetry and generating brief...</p>}
+            {opsBusy && <p className="text-xs text-slate-500">Screening security policy, retrieving RAG chunks &amp; generating brief...</p>}
             {opsError && <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">{opsError}</div>}
           </div>
 
@@ -256,17 +354,38 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
   if (mode === 'support') {
     return (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white border border-[#DCE5EF] rounded-xl flex flex-col h-[560px]">
-          <div className="px-5 py-4 border-b border-[#DCE5EF]">
-            <h3 className="text-sm font-semibold text-slate-900">RAG Knowledge &amp; Support Assistant</h3>
-            <p className="text-xs text-slate-500">
-              Retrieves company docs, SLA policies, API guides, and authorized support knowledge with citations
-            </p>
+        <div className="lg:col-span-7 bg-white border border-[#DCE5EF] rounded-xl flex flex-col h-[580px]">
+          <div className="px-5 py-3.5 border-b border-[#DCE5EF] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">RAG Knowledge &amp; Support Assistant</h3>
+              <p className="text-xs text-slate-500">
+                Retrieves internal docs &amp; external advisories with citations, token metering, and failover protection
+              </p>
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              <select
+                value={ragSourceScope}
+                onChange={(e) => setRagSourceScope(e.target.value as any)}
+                className="px-2 py-1 border border-[#DCE5EF] rounded-md bg-slate-50 text-xs"
+              >
+                <option value="all">All RAG Sources</option>
+                <option value="internal">Internal Only</option>
+                <option value="external">External Only</option>
+              </select>
+              <label className="flex items-center gap-1 text-[11px] text-slate-600 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={ragSimulateFailover}
+                  onChange={(e) => setRagSimulateFailover(e.target.checked)}
+                />
+                <span>Failover drill</span>
+              </label>
+            </div>
           </div>
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             {ragMessages.length === 0 && (
               <div className="text-xs text-slate-500 py-10 text-center">
-                Ask about API key rotation, HTTP 429 rate limits, prompt caching discounts, or prepaid billing policy.
+                Ask about API key rotation, HTTP 429 rate limits, prompt caching discounts, external model advisories, or prepaid billing policy.
               </div>
             )}
             {ragMessages.map((m, idx) => (
@@ -279,6 +398,23 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                 }`}
               >
                 <div className="whitespace-pre-wrap">{m.text}</div>
+                {m.metering && (
+                  <div className="mt-2 pt-2 border-t border-[#DCE5EF] flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-600">
+                    <span>
+                      Tokens: {m.metering.inputTokens} in / {m.metering.outputTokens} out · {m.metering.executedModel}
+                    </span>
+                    {m.metering.failoverTriggered && (
+                      <span className="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-sans font-medium">
+                        Failover Recovered
+                      </span>
+                    )}
+                    {m.securityContext && (
+                      <span className="font-sans text-emerald-700">
+                        Verified ({m.securityContext.rbacRole})
+                      </span>
+                    )}
+                  </div>
+                )}
                 {m.sources && (
                   <div className="mt-2 pt-2 border-t border-[#DCE5EF] flex items-center justify-between text-slate-500">
                     <span>
@@ -304,7 +440,7 @@ export const AgentsSupportReportsAdmin: React.FC<AgentsSupportReportsAdminProps>
                 )}
               </div>
             ))}
-            {ragBusy && <p className="text-xs text-slate-500">Retrieving knowledge chunks...</p>}
+            {ragBusy && <p className="text-xs text-slate-500">Retrieving knowledge chunks &amp; verifying security layer...</p>}
             {ragError && <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700">{ragError}</div>}
           </div>
           <form onSubmit={askSupportRag} className="p-4 border-t border-[#DCE5EF] flex gap-2">

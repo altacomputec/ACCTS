@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   Activity,
   BarChart3,
+  BookOpen,
   Bot,
   Boxes,
   Cpu,
@@ -16,6 +17,7 @@ import {
   Repeat,
   Settings,
   ShieldAlert,
+  ShieldCheck,
   TrendingUp,
   Users,
   X,
@@ -31,6 +33,8 @@ import { ForecastingPricingModule } from './components/ForecastingPricingModule'
 import { ChurnFraudInfraModule } from './components/ChurnFraudInfraModule';
 import { AgentsSupportReportsAdmin } from './components/AgentsSupportReportsAdmin';
 import { CustomerPortal } from './components/CustomerPortal';
+import { SecurityLayerModule } from './components/SecurityLayerModule';
+import { RagKnowledgeModule } from './components/RagKnowledgeModule';
 
 const INTERNAL_NAV: Array<{ id: NavSection; label: string; icon: any }> = [
   { id: 'executive', label: 'Executive Dashboard', icon: LayoutDashboard },
@@ -46,8 +50,10 @@ const INTERNAL_NAV: Array<{ id: NavSection; label: string; icon: any }> = [
   { id: 'fraud', label: 'Fraud & Risk', icon: ShieldAlert },
   { id: 'infrastructure', label: 'GPU & Cloud Infra', icon: Cpu },
   { id: 'assistant', label: 'AI Business Assistant', icon: Bot },
+  { id: 'rag', label: 'Knowledge & RAG', icon: BookOpen },
   { id: 'support', label: 'Support Center', icon: LifeBuoy },
   { id: 'reports', label: 'Reports', icon: FileText },
+  { id: 'security', label: 'Security Layer', icon: ShieldCheck },
   { id: 'admin', label: 'Administration', icon: Settings },
 ];
 
@@ -256,8 +262,10 @@ export default function App() {
           {activeNav === 'fraud' && <ChurnFraudInfraModule mode="fraud" />}
           {activeNav === 'infrastructure' && <ChurnFraudInfraModule mode="infrastructure" />}
           {activeNav === 'assistant' && <AgentsSupportReportsAdmin mode="assistant" />}
+          {activeNav === 'rag' && <RagKnowledgeModule />}
           {activeNav === 'support' && <AgentsSupportReportsAdmin mode="support" />}
           {activeNav === 'reports' && <AgentsSupportReportsAdmin mode="reports" />}
+          {activeNav === 'security' && <SecurityLayerModule />}
           {activeNav === 'admin' && <AgentsSupportReportsAdmin mode="admin" />}
           {activeNav === 'portal' && (
             <CustomerPortal
