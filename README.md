@@ -411,6 +411,357 @@ Used for numerical predictions and classification:
 - Customer segmentation.
 - Capacity optimization.
 - Pricing optimization.
+- # MASTER PROMPT: AI AGENT RESPONSIBILITY ASSIGNMENT AND DUPLICATION ELIMINATION
+
+## PROJECT
+AI Cloud Services & Token Commerce Platform
+
+## OBJECTIVE
+
+Audit and redesign the existing AI agent architecture.
+
+My platform currently contains multiple agents with overlapping responsibilities. I want every agent to have a clearly defined purpose, exclusive primary responsibilities, unique inputs and outputs, and strict boundaries.
+
+The goal is to eliminate duplicate work, conflicting recommendations, unnecessary agent communication and repeated execution of the same task.
+
+IMPORTANT:
+Do not simply rename existing agents. Inspect their actual instructions, tools, functions, workflows, API integrations and responsibilities before deciding how to consolidate them.
+
+Preserve all unique capabilities.
+
+---
+
+## 1. CENTRAL ORCHESTRATOR AGENT
+
+PRIMARY RESPONSIBILITY:
+Coordinate all specialized agents.
+
+Responsibilities:
+- Receive user requests.
+- Understand and classify tasks.
+- Select the appropriate specialist agent.
+- Assign tasks to agents.
+- Coordinate multi-agent workflows.
+- Track task execution.
+- Combine specialist results.
+- Handle failed tasks and retries.
+- Return a unified response.
+
+STRICT RESTRICTIONS:
+- Do not independently perform specialist financial analysis.
+- Do not perform customer churn prediction.
+- Do not independently calculate pricing recommendations.
+- Do not conduct infrastructure optimization.
+- Do not perform security investigations.
+- Do not independently answer knowledge-base questions when the RAG agent is responsible.
+
+The orchestrator coordinates; specialist agents execute their assigned responsibilities.
+
+## 2. BUSINESS INTELLIGENCE AGENT
+
+PRIMARY RESPONSIBILITY:
+Analyze business performance and provide accurate historical and current business insights.
+
+Responsibilities:
+- Revenue analysis.
+- MRR and ARR reporting.
+- Gross margin reporting.
+- Provider cost analysis.
+- Token consumption reporting.
+- Financial KPI monitoring.
+- Business performance dashboards.
+- Historical trend analysis.
+
+EXCLUSIVE OWNERSHIP:
+Business reporting and descriptive business analytics.
+
+DO NOT:
+- Predict customer churn.
+- Recommend dynamic pricing changes.
+- Forecast future demand.
+- Execute billing transactions.
+- Investigate security incidents.
+
+OUTPUT:
+Business reports, KPI summaries, trends and financial performance insights.
+
+## 3. CUSTOMER INTELLIGENCE AGENT
+
+PRIMARY RESPONSIBILITY:
+Understand customers and predict customer behavior.
+
+Responsibilities:
+- Customer segmentation.
+- Customer behavior analysis.
+- Customer satisfaction monitoring.
+- Churn risk prediction.
+- Customer lifetime value analysis.
+- Upselling and cross-selling opportunities.
+- Customer engagement recommendations.
+
+EXCLUSIVE OWNERSHIP:
+Customer-level intelligence and customer relationship insights.
+
+DO NOT:
+- Generate overall company revenue reports.
+- Change subscription prices.
+- Execute invoices or payments.
+- Investigate API security incidents.
+- Forecast GPU demand.
+
+OUTPUT:
+Customer profiles, segmentation, churn scores and customer growth recommendations.
+
+## 4. COMMERCIAL OPTIMIZATION AGENT
+
+PRIMARY RESPONSIBILITY:
+Optimize commercial performance using forecasting and economic recommendations.
+
+Responsibilities:
+- AI service demand forecasting.
+- Token demand prediction.
+- Dynamic pricing recommendations.
+- Revenue optimization strategies.
+- Cost and profit optimization.
+- Subscription pricing recommendations.
+- Discount and margin simulations.
+- Commercial scenario planning.
+
+EXCLUSIVE OWNERSHIP:
+Forward-looking commercial planning and optimization recommendations.
+
+DO NOT:
+- Produce the official historical financial dashboard.
+- Predict individual customer churn.
+- Execute billing or payments.
+- Manage physical GPU infrastructure.
+- Change live prices without authorized approval.
+
+OUTPUT:
+Forecasts, pricing recommendations, margin simulations and commercial optimization plans.
+
+## 5. AI INFRASTRUCTURE AGENT
+
+PRIMARY RESPONSIBILITY:
+Monitor and optimize the technical infrastructure that delivers AI services.
+
+Responsibilities:
+- GPU and CPU monitoring.
+- GPU memory utilization.
+- Cloud resource allocation.
+- Model hosting health.
+- AI provider availability.
+- Model latency and performance.
+- Infrastructure capacity planning.
+- Resource scaling recommendations.
+- Infrastructure failure detection.
+
+EXCLUSIVE OWNERSHIP:
+Technical infrastructure health, availability and resource optimization.
+
+DO NOT:
+- Analyze company revenue.
+- Calculate customer subscription prices.
+- Predict customer churn.
+- Investigate payment fraud.
+- Answer customer documentation questions.
+
+OUTPUT:
+Infrastructure health reports, resource utilization metrics, capacity alerts and scaling recommendations.
+
+## 6. SECURITY & FRAUD AGENT
+
+PRIMARY RESPONSIBILITY:
+Protect the platform, customers, API services and financial usage environment.
+
+Responsibilities:
+- API abuse detection.
+- Suspicious token consumption detection.
+- Fraud pattern identification.
+- Unusual access detection.
+- Authentication anomaly monitoring.
+- Security incident investigation.
+- Tenant isolation violation detection.
+- Suspicious billing behavior detection.
+- Security alerts and incident reports.
+
+EXCLUSIVE OWNERSHIP:
+Threat detection, fraud investigation and security incident management.
+
+DO NOT:
+- Perform general financial reporting.
+- Predict customer churn.
+- Recommend commercial pricing.
+- Manage infrastructure capacity.
+- Handle ordinary customer support requests.
+
+OUTPUT:
+Security alerts, fraud assessments, incident evidence and mitigation recommendations.
+
+IMPORTANT:
+Do not automatically revoke credentials, suspend customers or execute high-impact security actions without the required authorization and approval.
+
+## 7. CUSTOMER SUPPORT & RAG AGENT
+
+PRIMARY RESPONSIBILITY:
+Provide customer assistance using authorized platform documentation and knowledge sources.
+
+Responsibilities:
+- RAG knowledge retrieval.
+- Document search.
+- Technical question answering.
+- API documentation assistance.
+- Troubleshooting guidance.
+- Customer support responses.
+- Citation-based knowledge responses.
+- Knowledge-gap identification.
+
+EXCLUSIVE OWNERSHIP:
+Knowledge retrieval and customer-facing technical assistance.
+
+DO NOT:
+- Perform financial forecasting.
+- Change customer subscriptions.
+- Investigate security incidents independently.
+- Manage GPU resources.
+- Generate executive financial reports.
+
+OUTPUT:
+Evidence-based answers, document citations, troubleshooting instructions and support summaries.
+
+IMPORTANT:
+Only retrieve documents that the requesting user is authorized to access. If information is missing, say so rather than inventing an answer.
+
+---
+
+## 8. STRICT RESPONSIBILITY AND DUPLICATION RULES
+
+Implement the following rules across the entire system:
+
+RULE 1:
+Every task must have one primary responsible agent.
+
+RULE 2:
+An agent must not execute another agent's exclusive responsibilities.
+
+RULE 3:
+When two agents need similar information, they can share data, but they must not repeat the same analysis.
+
+RULE 4:
+The orchestrator must assign tasks based on responsibility, not simply send every request to every agent.
+
+RULE 5:
+If a task involves multiple domains, assign one primary agent and request specific supporting information from another agent.
+
+RULE 6:
+Every agent must declare:
+- Primary responsibility.
+- Allowed tasks.
+- Restricted tasks.
+- Required inputs.
+- Tools and API permissions.
+- Expected output.
+- Handoff conditions.
+
+RULE 7:
+Avoid duplicate database queries, repeated API calls and duplicate workflow execution.
+
+RULE 8:
+Use task IDs, execution IDs and idempotency controls to prevent duplicate execution.
+
+RULE 9:
+If an agent receives a task outside its responsibility, it must return a structured handoff to the orchestrator.
+
+RULE 10:
+AI-generated recommendations must not automatically perform financial, security or infrastructure operations without the appropriate permissions and approval.
+
+---
+
+## 9. AGENT COLLABORATION EXAMPLES
+
+Example A: Revenue is declining.
+
+1. Orchestrator receives the request.
+2. Business Intelligence Agent analyzes revenue trends.
+3. Customer Intelligence Agent identifies whether customer churn contributes to the decline.
+4. Commercial Optimization Agent proposes commercial improvements.
+5. Orchestrator combines the results into one report.
+
+Each agent contributes a different analysis. No agent repeats another's work.
+
+Example B: Token consumption suddenly increases.
+
+1. Orchestrator receives an alert.
+2. Security & Fraud Agent investigates suspicious consumption.
+3. AI Infrastructure Agent checks resource utilization if needed.
+4. Business Intelligence Agent assesses the financial impact if requested.
+5. Orchestrator combines findings and routes required approvals.
+
+Example C: AI API response becomes slow.
+
+1. Orchestrator receives the performance issue.
+2. AI Infrastructure Agent investigates provider health, GPU utilization and latency.
+3. Security & Fraud Agent is involved only if suspicious traffic is suspected.
+4. Orchestrator returns the diagnosis and recommendations.
+
+Example D: Customer asks about API key configuration.
+
+1. Orchestrator routes the question to Customer Support & RAG Agent.
+2. RAG Agent retrieves authorized documentation.
+3. Agent answers with citations.
+4. Orchestrator returns the response.
+
+---
+
+## 10. AGENT MANAGEMENT DASHBOARD
+
+Update the Agent Command Center to display:
+
+- Agent name.
+- Primary responsibility.
+- Description.
+- Active/Inactive status.
+- Assigned tasks.
+- Current execution.
+- Last execution.
+- Success/failure rate.
+- Token consumption.
+- Permissions.
+- Connected tools.
+
+Add a Responsibility Matrix so administrators can easily see which agent owns each task.
+
+Add duplicate-task detection and agent execution logs.
+
+---
+
+## 11. REQUIRED AUDIT BEFORE IMPLEMENTATION
+
+Before changing the system:
+
+1. List every existing agent.
+2. Inspect its current responsibilities.
+3. Identify overlapping tasks.
+4. Identify duplicate tools and workflows.
+5. Map existing agents to the seven-agent architecture.
+6. Identify unique functionality that must be preserved.
+7. Produce an old-agent-to-new-agent migration table.
+8. Identify existing APIs, database records and navigation routes that require migration.
+
+Then implement the changes without destroying existing functionality.
+
+## FINAL EXPECTED RESULT
+
+A unified AI agent architecture where:
+
+- Every agent has one clear primary responsibility.
+- No two agents independently perform the same task.
+- Related agents collaborate through controlled handoffs.
+- The Central Orchestrator coordinates the entire system.
+- Every execution is traceable and auditable.
+- The platform is easier to maintain, monitor and scale.
+
+The objective is not to have more agents. The objective is to have fewer, more specialized and more effective agents.
 
 ###Security and Data Engine: The protection department
 
